@@ -229,3 +229,22 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .recent-list a:hover { color: var(--cb-accent); }
 .recent-list .desc { font-size: 13px; color: var(--cb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .recent-list .meta { font: 500 11px var(--font-mono); color: var(--cb-muted); }
+
+/* Career timeline (matches the CV). */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 132px; top: 8px; bottom: 8px; width: 2px; background: var(--cb-line); }
+.timeline li { display: grid; grid-template-columns: 112px 1fr; gap: 40px; padding: 0 0 22px; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: 127px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--cb-bg); border: 2px solid var(--cb-muted); box-sizing: border-box; }
+.timeline li.now::before { background: var(--cb-accent); border-color: var(--cb-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cb-accent) 22%, transparent); }
+.timeline .when { font: 500 12px/1.6 var(--font-mono); color: var(--cb-muted); text-align: right; padding-top: 1px; }
+.timeline li.now .when { color: var(--cb-accent); }
+.timeline h3 { margin: 0; font-size: 16px; letter-spacing: -.01em; }
+.timeline .where { margin: 2px 0 0; font-size: 13px; color: var(--cb-muted); }
+.timeline .what p:not(.where) { margin: 6px 0 0; font-size: 14px; color: var(--cb-ink); opacity: .85; max-width: 68ch; }
+@media (max-width: 640px) {
+  .timeline::before { left: 5px; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; padding-left: 26px; }
+  .timeline li::before { left: 0; }
+  .timeline .when { text-align: left; }
+}

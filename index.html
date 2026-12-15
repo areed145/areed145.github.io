@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/theme.css?v=9">
+  <link rel="stylesheet" href="assets/theme.css?v=10">
   <script>
     // Apply a saved light/dark choice before first paint.
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -32,6 +32,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#projects">Projects</a>
         <a href="/cv/">CV</a>
+        <a href="#career" class="hide-sm">Career</a>
         <a href="#activity" class="hide-sm">Activity</a>
         <a href="#places" class="hide-sm">Map</a>
         <a href="#about" class="hide-sm">About</a>
@@ -126,6 +127,24 @@
             <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
         </div>
+      </section>
+
+      <section id="career" aria-labelledby="career-title">
+        <div class="section-head">
+          <h2 id="career-title">Career</h2>
+          <p>The short version. The full story is in the <a href="/cv/">CV</a>.</p>
+        </div>
+        <ol class="timeline">
+            <li class="now"><span class="when">Oct 2025 – now</span><div class="what"><h3>Delivery Lead, Enterprise Integrated Operations</h3><p class="where">Chevron · Houston, TX</p><p>Leading the standardized rollout of integrated operations across the enterprise: production optimization, asset strategy, maintenance, logistics and integrated planning, and turnarounds.</p></div></li>
+            <li><span class="when">2021 – 2025</span><div class="what"><h3>Optimization Workflow Engineer, IO Decision Support Center</h3><p class="where">Chevron · Malongo, Cabinda, Angola</p><p>Ran day-to-day operations of the integrated operations center for offshore Angola: monitoring, planning and logistics, plus its workflows and production optimization.</p></div></li>
+            <li><span class="when">2020 – 2021</span><div class="what"><h3>Data Scientist, Facilities &amp; Operations Support Center</h3><p class="where">Chevron · Houston, TX</p><p>Choke monitoring for offshore platforms that averted $55MM in interventions, and machine learning for injection monitoring.</p></div></li>
+            <li><span class="when">2018 – 2020</span><div class="what"><h3>Data Scientist, Emerging Technology</h3><p class="where">Chevron · Houston, TX</p><p>Machine learning decline curves, and an automated physics model for casing pressure used to set kill-weight mud.</p></div></li>
+            <li><span class="when">2018</span><div class="what"><h3>Reservoir Engineer, Kern River</h3><p class="where">Chevron · Bakersfield, CA</p><p>Matured a 159-well steamflood development and a neural-network tool for predicting new-well production.</p></div></li>
+            <li><span class="when">2013 – 2017</span><div class="what"><h3>Reservoir Engineer, Cymric</h3><p class="where">Chevron · Bakersfield, CA</p><p>Designed five steamflood projects and optimized a $50MM-a-year steam distribution system.</p></div></li>
+            <li><span class="when">2011 – 2013</span><div class="what"><h3>Production Engineer, San Ardo</h3><p class="where">Chevron · Bakersfield, CA</p><p>Designed and ran workovers on 95 wells, and wrote tools that halved engineer response time.</p></div></li>
+            <li><span class="when">2011</span><div class="what"><h3>BS, Petroleum Engineering</h3><p class="where">University of Texas at Austin</p></div></li>
+            <li><span class="when">2007 – 2011</span><div class="what"><h3>Internships</h3><p class="where">Austin · Dallas · Fort Worth · Budapest · San Ignacio, Belize</p><p>Consulting, reserves, shale gas, drilling and facilities work at Platt Sparks, Netherland Sewell, Aspect Abundant Shale, Hungarian Horizons and Belize Natural Energy.</p></div></li>
+        </ol>
       </section>
 
       <section id="activity" aria-labelledby="activity-title" hidden>
