@@ -120,7 +120,7 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .tag.live { background: var(--cb-accent-soft); color: var(--cb-accent); }
 
 /* About */
-.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .about .panel { padding: 20px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); }
 .about h3 { margin: 0 0 6px; font-size: 15px; }
 .about p { margin: 0; color: var(--cb-muted); font-size: 15px; }
@@ -199,3 +199,44 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .about .panel { border-top: 3px solid var(--c); }
 .about .panel h3 { color: var(--c); }
 
+
+/* Activity: metric cards, contribution heatmap, languages, recent repos (assets/activity.js). */
+:root { --heat: #0d9488; }
+:root[data-theme="dark"] { --heat: #ff1493; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --heat: #ff1493; } }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat { padding: 16px 18px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); position: relative; overflow: hidden; }
+.stat::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--c); }
+.stats .stat:nth-child(6n+1) { --c: var(--sw-1); } .stats .stat:nth-child(6n+2) { --c: var(--sw-2); }
+.stats .stat:nth-child(6n+3) { --c: var(--sw-3); } .stats .stat:nth-child(6n+4) { --c: var(--sw-4); }
+.stats .stat:nth-child(6n+5) { --c: var(--sw-5); } .stats .stat:nth-child(6n+6) { --c: var(--sw-6); }
+.stat .v { font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: var(--c); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 14px; color: var(--cb-ink); margin-top: 2px; }
+.stat .s { font-size: 12px; color: var(--cb-muted); margin-top: 4px; }
+.heat-card { padding: 16px 18px 12px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); margin-bottom: 16px; }
+.heat-scroll { overflow-x: auto; }
+.heat { display: block; margin: 0 auto; }
+.heat .lbl { font: 500 10px var(--font-mono); fill: var(--cb-muted); }
+.heat .lv0, .heat-legend .lv0 { fill: var(--cb-chip); background: var(--cb-chip); }
+.heat .lv1, .heat-legend .lv1 { fill: color-mix(in srgb, var(--heat) 28%, var(--cb-chip)); background: color-mix(in srgb, var(--heat) 28%, var(--cb-chip)); }
+.heat .lv2, .heat-legend .lv2 { fill: color-mix(in srgb, var(--heat) 52%, var(--cb-chip)); background: color-mix(in srgb, var(--heat) 52%, var(--cb-chip)); }
+.heat .lv3, .heat-legend .lv3 { fill: color-mix(in srgb, var(--heat) 76%, var(--cb-chip)); background: color-mix(in srgb, var(--heat) 76%, var(--cb-chip)); }
+.heat .lv4, .heat-legend .lv4 { fill: var(--heat); background: var(--heat); }
+.heat-legend { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--cb-muted); }
+.heat-legend .scale { display: inline-flex; align-items: center; gap: 3px; }
+.heat-legend i { width: 11px; height: 11px; border-radius: 2.5px; display: inline-block; }
+.act-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.act-grid .panel { padding: 20px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); }
+.act-grid .panel h3 { margin: 0 0 14px; font-size: 15px; }
+.lang-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; margin-bottom: 14px; }
+.lang-bar span { flex-basis: 0; min-width: 3px; }
+.lang-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 14px; }
+.lang-list li { display: flex; align-items: center; gap: 8px; }
+.lang-list i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.lang-list .pct { margin-left: auto; font: 500 12px var(--font-mono); color: var(--cb-muted); }
+.recent-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.recent-list li { display: grid; gap: 2px; }
+.recent-list a { font-weight: 600; color: var(--cb-ink); text-decoration: none; }
+.recent-list a:hover { color: var(--cb-accent); }
+.recent-list .desc { font-size: 13px; color: var(--cb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-list .meta { font: 500 11px var(--font-mono); color: var(--cb-muted); }

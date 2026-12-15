@@ -1,0 +1,38 @@
+name: Refresh activity data
+
+# Writes data/activity.json (contribution calendar, languages, recent repos)
+# for the home page. Read-only against GitHub apart from committing that file.
+on:
+  schedule:
+    - cron: "17 9 * * *"   # daily, 3:17 AM Central
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build data/activity.json
+        run: python3 scripts/activity.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/activity.json && git ls-files --error-unmatch data/activity.json >/dev/null 2>&1; then
+            echo "No change"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/activity.json
+          git commit -m "Refresh activity data"
+          git push

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/theme.css?v=7">
+  <link rel="stylesheet" href="assets/theme.css?v=8">
   <script>
     // Apply a saved light/dark choice before first paint.
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -32,6 +32,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#projects">Projects</a>
         <a href="/cv/">CV</a>
+        <a href="#activity" class="hide-sm">Activity</a>
         <a href="#places" class="hide-sm">Map</a>
         <a href="#about" class="hide-sm">About</a>
         <a href="https://github.com/areed145">GitHub</a>
@@ -61,7 +62,7 @@
           </a>
         </div>
         <ul class="chips" aria-label="Interests">
-          <li>Data engineering</li><li>Oil &amp; gas</li><li>Home automation</li><li>Weather</li><li>Ham radio · KK6GPV</li><li>Aviation</li><li>Photography</li>
+          <li>Data engineering</li><li>Oil &amp; gas</li><li>Machine learning</li><li>Home automation</li><li>Weather</li><li>Ham radio · KK6GPV</li><li>Aviation</li><li>Photography</li><li>Travel</li><li>Scuba</li><li>Fly-fishing</li><li>Guitar</li>
         </ul>
       </section>
 
@@ -127,6 +128,22 @@
         </div>
       </section>
 
+      <section id="activity" aria-labelledby="activity-title" hidden>
+        <div class="section-head">
+          <h2 id="activity-title">Activity</h2>
+          <p id="activity-updated">From GitHub, refreshed daily</p>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="heat-card">
+          <div class="heat-scroll"><svg id="heat" class="heat" role="img" aria-label="Contributions over the last year"></svg></div>
+          <div class="heat-legend"><span id="heat-total"></span><span class="scale">Less <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> More</span></div>
+        </div>
+        <div class="act-grid">
+          <div class="panel langs"><h3>Languages</h3><div class="lang-bar" id="lang-bar"></div><ul class="lang-list" id="lang-list"></ul></div>
+          <div class="panel recent"><h3>Recently pushed</h3><ul class="recent-list" id="recent-list"></ul></div>
+        </div>
+      </section>
+
       <section id="places" aria-labelledby="places-title">
         <div class="section-head">
           <h2 id="places-title">Places</h2>
@@ -144,12 +161,15 @@
       <section id="about" aria-labelledby="about-title">
         <div class="section-head">
           <h2 id="about-title">About</h2>
-          <p>What I work on</p>
+          <p>Work, projects and the rest</p>
         </div>
         <div class="about">
-          <div class="panel"><h3>Engineering to data</h3><p>Petroleum engineer by training (UT Austin), now a data scientist and software engineer working on asset data, modeling and the tooling around it.</p></div>
-          <div class="panel"><h3>Side projects</h3><p>Most of them ingest weather, APRS and aviation data, or run the house: sensors, dashboards and the pipelines that tie them together.</p></div>
-          <div class="panel"><h3>Tools I reach for</h3><p><span class="mono">Python</span>, <span class="mono">JavaScript</span>, <span class="mono">React</span>, <span class="mono">Docker</span>, <span class="mono">Postgres</span>, <span class="mono">MongoDB</span>, <span class="mono">Azure</span> and <span class="mono">Linux</span>.</p></div>
+          <div class="panel"><h3>Engineering to data</h3><p>Petroleum engineer from UT Austin and a licensed PE in Texas and California. I spent my first years on heavy-oil steamfloods in California, at San Ardo, Cymric and Kern River, then moved into data science. For four years I ran day-to-day work in the integrated operations center for offshore Angola: monitoring, planning, logistics, and the workflows and optimization behind them. Today I lead delivery for integrated operations in Houston.</p></div>
+          <div class="panel"><h3>What I build</h3><p>Tools that turn messy operational data into decisions: well and equipment monitoring with machine learning, forecasting, and <a href="https://areed145.github.io/fuzer/">fuzer</a>, which links asset records across ERP, historian, P&amp;ID and log data into one dated graph.</p></div>
+          <div class="panel"><h3>Side projects</h3><p>Most of them ingest weather, APRS and aviation data, or run the house: a two-house <a href="https://areed145.github.io/homelab-public/">homelab</a> on Proxmox and Home Assistant, a Tempest weather station, and a photo library that a vision model helps me tag.</p></div>
+          <div class="panel"><h3>In the air</h3><p>Aircraft owner and private pilot, with aerobatic and tailwheel training. I'm also an aircraft mechanic apprentice and fly paragliders when the wind is right.</p></div>
+          <div class="panel"><h3>On the ground</h3><p>Photography and travel go together: 70 countries so far, on the map above. Otherwise I'm fly-fishing, backpacking, diving or playing guitar, and on the air as amateur radio station KK6GPV.</p></div>
+          <div class="panel"><h3>Tools I reach for</h3><p><span class="mono">Python</span>, <span class="mono">JavaScript</span>, <span class="mono">React</span>, <span class="mono">Postgres</span>, <span class="mono">MongoDB</span>, <span class="mono">Docker</span>, <span class="mono">Kubernetes</span>, <span class="mono">MQTT</span>, <span class="mono">Azure</span>, <span class="mono">OSI PI</span> and LLMs.</p></div>
         </div>
       </section>
     </div>
@@ -164,6 +184,7 @@
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script src="assets/places.js?v=10"></script>
+  <script src="assets/activity.js?v=1"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("theme-toggle").addEventListener("click", function () {
