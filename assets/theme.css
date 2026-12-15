@@ -1,5 +1,6 @@
 /*
- * areed145 shared theme.
+ * areed145 shared theme. Dark mode uses Grafana's Synthwave theme colours
+ * (@grafana/data themeDefinitions/synthwave.json): navy canvas, hot pink accent, dodger blue.
  * The same tokens as Coconut Barometer's app.css and the Homelab docs (homelab-public/docs/stylesheets/extra.css),
  * so the home page and every project site read as one family. Light by default, dark when the system asks
  * or when the toggle sets data-theme="dark" on <html>.
@@ -16,18 +17,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #f3f1ee; --cb-muted: #9fa1ab;
-    --cb-line: #2c2f35; --cb-chip: #22252b; --cb-accent: #36e8ff; --cb-accent-soft: #163237;
+    --cb-bg: #1a1a2e; --cb-card: #16213e; --cb-ink: #e0e0e0; --cb-muted: #a9a9bd;
+    --cb-line: #3a2347; --cb-chip: #0f3460; --cb-accent: #ff1493; --cb-accent-soft: #37183a;
     --cb-shadow: 0 1px 4px rgba(0,0,0,.5); --cb-shadow-lift: 0 10px 30px rgba(0,0,0,.55);
-    --cb-glow: 0 0 0 1px rgba(54,232,255,.35), 0 0 24px rgba(54,232,255,.12);
+    --cb-glow: 0 0 0 1px rgba(255,20,147,.45), 0 0 24px rgba(255,20,147,.18);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #f3f1ee; --cb-muted: #9fa1ab;
-  --cb-line: #2c2f35; --cb-chip: #22252b; --cb-accent: #36e8ff; --cb-accent-soft: #163237;
+  --cb-bg: #1a1a2e; --cb-card: #16213e; --cb-ink: #e0e0e0; --cb-muted: #a9a9bd;
+  --cb-line: #3a2347; --cb-chip: #0f3460; --cb-accent: #ff1493; --cb-accent-soft: #37183a;
   --cb-shadow: 0 1px 4px rgba(0,0,0,.5); --cb-shadow-lift: 0 10px 30px rgba(0,0,0,.55);
-  --cb-glow: 0 0 0 1px rgba(54,232,255,.35), 0 0 24px rgba(54,232,255,.12);
+  --cb-glow: 0 0 0 1px rgba(255,20,147,.45), 0 0 24px rgba(255,20,147,.18);
   color-scheme: dark;
 }
 
@@ -138,9 +139,9 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 }
 
 /* Places map (assets/places.js, data/places.json) */
-:root { --map-lived: #0063dc; --map-worked: #d97706; --map-visited: #0d9488; }
-:root[data-theme="dark"] { --map-lived: #36e8ff; --map-worked: #fbbf24; --map-visited: #a78bfa; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --map-lived: #36e8ff; --map-worked: #fbbf24; --map-visited: #a78bfa; } }
+:root { --map-lived: #0063dc; --map-worked: #d97706; --map-visited: #0d9488; --map-sea: #e8edf1; --map-land: #ffffff; --map-border: #d6d2cc; }
+:root[data-theme="dark"] { --map-lived: #ff1493; --map-worked: #ff69b4; --map-visited: #1e90ff; --map-sea: #12122a; --map-land: #16213e; --map-border: #3a2347; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --map-lived: #ff1493; --map-worked: #ff69b4; --map-visited: #1e90ff; --map-sea: #12122a; --map-land: #16213e; --map-border: #3a2347; } }
 .map-card { border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); box-shadow: var(--cb-shadow); overflow: hidden; }
 .map-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-bottom: 1px solid var(--cb-line); }
 .map-filter { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
@@ -150,7 +151,8 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .map-filter .n { font: 500 12px/1 var(--font-mono); color: var(--cb-muted); }
 .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .sw.map-lived { background: var(--map-lived); } .sw.map-worked { background: var(--map-worked); } .sw.map-visited { background: var(--map-visited); }
-.places-map { height: 460px; background: var(--cb-chip); }
+.places-map { height: 460px; }
+.places-map.leaflet-container { background: var(--map-sea); }
 .places-map.map-error::after { content: "The map couldn't load its list of places."; display: grid; place-items: center; height: 100%; color: var(--cb-muted); }
 @media (max-width: 640px) { .places-map { height: 360px; } }
 .leaflet-container { font-family: var(--font-sans); }
@@ -166,6 +168,12 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .map-tags { display: flex; gap: 4px; margin-top: 6px; }
 .map-tag { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; padding: 4px 7px; border-radius: 999px; color: #fff; }
 .map-tag.map-lived { background: var(--map-lived); } .map-tag.map-worked { background: var(--map-worked); } .map-tag.map-visited { background: var(--map-visited); }
-:root[data-theme="dark"] .map-tag { color: #111217; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .map-tag { color: #111217; } }
+:root[data-theme="dark"] .map-tag { color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .map-tag { color: #fff; } }
 .map-meta { color: var(--cb-muted); font-size: 13px; margin-top: 4px; }
+
+/* Synthwave: the hero accent uses Grafana's brand gradient (pink to dodger blue) in dark mode */
+:root[data-theme="dark"] .hero h1 .accent { background: linear-gradient(90deg, #ff1493 0%, #1e90ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero h1 .accent { background: linear-gradient(90deg, #ff1493 0%, #1e90ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
