@@ -134,9 +134,8 @@
         </div>
         <div class="map-card">
           <div class="map-filters" role="group" aria-label="Show on the map">
-            <button class="map-filter" type="button" data-kind="lived" aria-pressed="true"><span class="sw map-lived"></span>Lived <span class="n"></span></button>
-            <button class="map-filter" type="button" data-kind="worked" aria-pressed="true"><span class="sw map-worked"></span>Worked <span class="n"></span></button>
-            <button class="map-filter" type="button" data-kind="visited" aria-pressed="true"><span class="sw map-visited"></span>Visited <span class="n"></span></button>
+            <button class="map-filter" type="button" data-kind="lived worked" aria-pressed="true"><span class="sw map-lived"></span>Lived &amp; worked <span class="n"></span></button>
+            <button class="map-filter" type="button" data-kind="visited" aria-pressed="true"><span class="sw map-visited"></span>Countries visited <span class="n"></span></button>
           </div>
           <div id="places-map" class="places-map" role="region" aria-label="Map of places"></div>
         </div>
@@ -164,7 +163,7 @@
   </footer>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
-  <script src="assets/places.js?v=3"></script>
+  <script src="assets/places.js?v=5"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("theme-toggle").addEventListener("click", function () {
