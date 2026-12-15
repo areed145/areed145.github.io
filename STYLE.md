@@ -7,7 +7,8 @@ file, this file wins.
 ## Principles
 
 - **Restrained.** Neutral surfaces, one accent. Use colour to carry meaning, not to decorate.
-- **Grafana feel.** Dark mode uses Grafana's dark neutrals with Synthwave accents.
+- **Grafana feel.** Dark mode uses Grafana's dark neutrals with Synthwave pink. There's one blue in dark mode:
+  the Homelab docs cyan `#36e8ff`.
 - **Same frame everywhere.** Every site shares the header, the avatar, the "All projects" link,
   the fonts and the light and dark behaviour, so they read as one family.
 - **No outside dependencies you can't control.** Vendor libraries into the repo. Don't use tile
@@ -32,7 +33,7 @@ Use CSS custom properties. Don't hard-code hex values in components.
 **Accent rules**
 - Use one accent per page. Cards, chips, panels and stat tiles use the accent or neutrals, never a
   rotating palette.
-- Reserve the Synthwave gradient (`#ff1493` to `#1e90ff`) for the one hero phrase on the home
+- Reserve the Synthwave gradient (`#ff1493` to `#36e8ff`) for the one hero phrase on the home
   page, in dark mode only.
 - A hover can add a faint accent glow in dark mode. Light mode gets a shadow lift.
 
@@ -42,7 +43,7 @@ These apply only where colour tells data apart.
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Good, beat, us | `#1d4ed8` | `#1e90ff` |
+| Good, beat, us | `#1d4ed8` | `#36e8ff` |
 | Bad, missed, them | `#c2410c` | `#ff8b39` |
 | Heatmap and gradient ramp, low to medium to high | `#01c7fc` to `#ffbc1c` to `#e63b7a` | same |
 
@@ -51,7 +52,7 @@ These apply only where colour tells data apart.
 - The good/bad pair is blue and orange, never red and green. It holds up for colour-blind viewers.
 - When you need categorical colours, for example a languages bar, use this six-colour order.
   Light: `#db2777 #0063dc #7c3aed #0d9488 #b45309 #ea580c`. Dark (Synthwave):
-  `#ff1493 #1e90ff #b967ff #36f9f6 #fede5d #ff8b39`. Show "Other" in `--cb-muted`.
+  `#ff1493 #36e8ff #b967ff #ffbc1c #7ee787 #ff8b39`. Show "Other" in `--cb-muted`.
 - Maps use one colour per kind. Areas are a single fill. Pins use the accent. Don't give each
   country its own colour.
 
