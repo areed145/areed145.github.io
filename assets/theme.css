@@ -1,34 +1,43 @@
 /*
- * areed145 shared theme. Dark mode uses Grafana's dark neutrals (canvas #111217, panels #181b1f,
- * as in Coconut Barometer). Accent is the Homelab docs cyan #36e8ff; Synthwave hot pink #ff1493 is second.
- * The same tokens as Coconut Barometer's app.css and the Homelab docs (homelab-public/docs/stylesheets/extra.css),
- * so the home page and every project site read as one family. Light by default, dark when the system asks
- * or when the toggle sets data-theme="dark" on <html>.
+ * areed145 shared theme. The tokens are Coconut Barometer's app.css (coconut_barometer/web/static/css/app.css)
+ * and the Homelab docs (homelab-public/docs/stylesheets/extra.css): Grafana's dark grays (canvas #111217,
+ * panels #181b1f), the Homelab cyan #36e8ff as the one accent, and Coconut's four chart colours.
+ * Light by default, dark when the system asks or when the toggle sets data-theme="dark" on <html>.
+ * STYLE.md in this repo is the written guide.
  */
 :root {
   --cb-bg: #f6f5f3; --cb-card: #ffffff; --cb-ink: #1c1917; --cb-muted: #6f6a65;
   --cb-line: #e4e1dc; --cb-chip: #efede9; --cb-accent: #0063dc; --cb-accent-soft: #e6effc;
   --cb-shadow: 0 1px 4px rgba(0,0,0,.08); --cb-shadow-lift: 0 10px 30px rgba(28,25,23,.12);
   --cb-glow: none;
+  --cb-accent-fg: #ffffff;
+  --cb-ok: #15803d; --cb-no: #c62828; --cb-warn: #b45309;
+  --cb-chart-1: #0063dc; --cb-chart-2: #e05a8a; --cb-chart-3: #2e9e6b; --cb-chart-4: #c2410c; --cb-chart-5: #7c3aed; --cb-chart-6: #0d9488;
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius: 16px;
+  --radius: 10px; --radius-sm: 6px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #d8d9e0; --cb-muted: #9a9bab;
-    --cb-line: #2c2e35; --cb-chip: #22252b; --cb-accent: #36e8ff; --cb-accent-soft: #163237;
+    --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #f3f1ee; --cb-muted: #9fa1ab;
+    --cb-line: #2c2f35; --cb-chip: #22252b; --cb-accent: #36e8ff; --cb-accent-soft: #163237;
     --cb-shadow: 0 1px 4px rgba(0,0,0,.5); --cb-shadow-lift: 0 10px 30px rgba(0,0,0,.55);
-    --cb-glow: 0 0 0 1px rgba(54,232,255,.45), 0 0 24px rgba(54,232,255,.18);
+    --cb-glow: 0 0 0 1px rgba(54,232,255,.55), 0 0 6px rgba(54,232,255,.35);
+    --cb-accent-fg: #07191b;
+    --cb-ok: #4ade80; --cb-no: #f87171; --cb-warn: #fbbf24;
+    --cb-chart-1: #36e8ff; --cb-chart-2: #f17aa6; --cb-chart-3: #4fc28e; --cb-chart-4: #fb923c; --cb-chart-5: #b392f0; --cb-chart-6: #fbbf24;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #d8d9e0; --cb-muted: #9a9bab;
-  --cb-line: #2c2e35; --cb-chip: #22252b; --cb-accent: #36e8ff; --cb-accent-soft: #163237;
+  --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #f3f1ee; --cb-muted: #9fa1ab;
+  --cb-line: #2c2f35; --cb-chip: #22252b; --cb-accent: #36e8ff; --cb-accent-soft: #163237;
   --cb-shadow: 0 1px 4px rgba(0,0,0,.5); --cb-shadow-lift: 0 10px 30px rgba(0,0,0,.55);
-  --cb-glow: 0 0 0 1px rgba(54,232,255,.45), 0 0 24px rgba(54,232,255,.18);
+  --cb-glow: 0 0 0 1px rgba(54,232,255,.55), 0 0 6px rgba(54,232,255,.35);
+  --cb-accent-fg: #07191b;
+  --cb-ok: #4ade80; --cb-no: #f87171; --cb-warn: #fbbf24;
+  --cb-chart-1: #36e8ff; --cb-chart-2: #f17aa6; --cb-chart-3: #4fc28e; --cb-chart-4: #fb923c; --cb-chart-5: #b392f0; --cb-chart-6: #fbbf24;
   color-scheme: dark;
 }
 
@@ -84,7 +93,7 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
   border: 1px solid var(--cb-line); background: var(--cb-card); color: var(--cb-ink); box-shadow: var(--cb-shadow);
   transition: transform .15s, box-shadow .15s, border-color .15s; }
 .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--cb-shadow-lift); border-color: var(--cb-accent); }
-.btn.primary { background: var(--cb-ink); color: var(--cb-bg); border-color: var(--cb-ink); }
+.btn.primary { background: var(--cb-accent); color: var(--cb-accent-fg); border-color: var(--cb-accent); }
 .btn svg { width: 17px; height: 17px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 0; padding: 0; list-style: none; }
@@ -93,7 +102,7 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 /* Sections */
 section { padding: 40px 0; scroll-margin-top: 64px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px;
-  padding-bottom: 10px; border-bottom: 2px solid var(--cb-line); }
+  padding-bottom: 10px; border-bottom: 2px solid var(--cb-accent); }
 .section-head h2 { margin: 0; font-size: 22px; letter-spacing: -.015em; }
 .section-head p { margin: 0; color: var(--cb-muted); font-size: 14px; }
 
@@ -102,9 +111,9 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: var(--radius);
   background: var(--cb-card); border: 1px solid var(--cb-line); box-shadow: var(--cb-shadow); color: var(--cb-ink);
   transition: transform .18s, box-shadow .18s, border-color .18s; }
-.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--cb-shadow-lift), var(--cb-glow); border-color: var(--cb-accent); }
+.card:hover { text-decoration: none; box-shadow: var(--cb-shadow-lift); border-color: var(--cb-accent); }
 .card-top { display: flex; align-items: center; gap: 12px; }
-.card-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none;
+.card-icon { width: 42px; height: 42px; border-radius: var(--radius-sm); display: grid; place-items: center; flex: none;
   background: var(--cb-accent-soft); color: var(--cb-accent); }
 .card-icon svg { width: 22px; height: 22px; }
 .card h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
@@ -140,8 +149,8 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 
 /* Places map (assets/places.js, data/places.json) */
 :root { --map-lived: #0063dc; --map-worked: #d97706; --map-visited: #0d9488; --map-sea: #e8edf1; --map-land: #ffffff; --map-border: #d6d2cc; }
-:root[data-theme="dark"] { --map-lived: #ff1493; --map-worked: #ff69b4; --map-visited: #36e8ff; --map-sea: #0b0c10; --map-land: #1d2025; --map-border: #34363d; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --map-lived: #ff1493; --map-worked: #ff69b4; --map-visited: #36e8ff; --map-sea: #0b0c10; --map-land: #1d2025; --map-border: #34363d; } }
+:root[data-theme="dark"] { --map-lived: #f17aa6; --map-worked: #f17aa6; --map-visited: #36e8ff; --map-sea: #0b0c10; --map-land: #1d2025; --map-border: #34363d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --map-lived: #f17aa6; --map-worked: #f17aa6; --map-visited: #36e8ff; --map-sea: #0b0c10; --map-land: #1d2025; --map-border: #34363d; } }
 .map-card { border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); box-shadow: var(--cb-shadow); overflow: hidden; }
 .map-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-bottom: 1px solid var(--cb-line); }
 .map-filter { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
@@ -168,38 +177,31 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .map-tags { display: flex; gap: 4px; margin-top: 6px; }
 .map-tag { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; padding: 4px 7px; border-radius: 999px; color: #fff; }
 .map-tag.map-lived { background: var(--map-lived); } .map-tag.map-worked { background: var(--map-worked); } .map-tag.map-visited { background: var(--map-visited); }
-:root[data-theme="dark"] .map-tag { color: #fff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .map-tag { color: #fff; } }
+:root[data-theme="dark"] .map-tag { color: #111217; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .map-tag { color: #111217; } }
 .map-meta { color: var(--cb-muted); font-size: 13px; margin-top: 4px; }
 
-/* Synthwave: the hero accent uses Grafana's brand gradient (pink to dodger blue) in dark mode */
-:root[data-theme="dark"] .hero h1 .accent { background: linear-gradient(90deg, #36e8ff 0%, #ff1493 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* The one gradient: the hero phrase in dark mode, chart-1 (cyan) to chart-2 (pink). */
+:root[data-theme="dark"] .hero h1 .accent { background: linear-gradient(90deg, var(--cb-chart-1) 0%, var(--cb-chart-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero h1 .accent { background: linear-gradient(90deg, #36e8ff 0%, #ff1493 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  :root:not([data-theme="light"]) .hero h1 .accent { background: linear-gradient(90deg, var(--cb-chart-1) 0%, var(--cb-chart-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 }
 
-/* Six-colour palette, used only where colours must tell things apart (the languages bar).
- * Dark mode is Synthwave: Grafana's #FF1493 with the Homelab docs cyan #36E8FF and the Coconut Barometer amber, plus violet, green and orange.
- * Cards and stats use the single accent. */
-:root { --sw-1: #db2777; --sw-2: #0063dc; --sw-3: #7c3aed; --sw-4: #0d9488; --sw-5: #b45309; --sw-6: #ea580c; }
-:root[data-theme="dark"] { --sw-1: #36e8ff; --sw-2: #ff1493; --sw-3: #b967ff; --sw-4: #ffbc1c; --sw-5: #7ee787; --sw-6: #ff8b39; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --sw-1: #36e8ff; --sw-2: #ff1493; --sw-3: #b967ff; --sw-4: #ffbc1c; --sw-5: #7ee787; --sw-6: #ff8b39; }
-}
-.grid .card, .stats .stat { --c: var(--cb-accent); }
+/* Cards use the single accent. Categorical colours (--cb-chart-N) are only for data, such as the languages bar. */
+.grid .card { --c: var(--cb-accent); }
 .grid .card .card-icon { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
 .grid .card .go, .grid .card .tag.live { color: var(--c); }
 .grid .card .tag.live { background: color-mix(in srgb, var(--c) 16%, transparent); }
-.grid .card:hover { border-color: var(--c); box-shadow: var(--cb-shadow-lift), 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 0 24px color-mix(in srgb, var(--c) 18%, transparent); }
+.grid .card:hover { border-color: var(--c); box-shadow: var(--cb-shadow-lift); }
 
 
 /* Heatmap ramp: Coconut Barometer low / medium / high (blue, amber, pink). */
 /* Activity: metric cards, contribution heatmap, languages, recent repos (assets/activity.js). */
 :root { --heat-low: #01c7fc; --heat-mid: #ffbc1c; --heat-high: #e63b7a; }
 .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.stat { padding: 16px 18px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); position: relative; overflow: hidden; }
-.stat .v { font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: var(--c); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.stat .k { font-size: 14px; color: var(--cb-ink); margin-top: 2px; }
+.stat { display: flex; flex-direction: column; padding: 12px 16px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); min-width: 0; }
+.stat .k { order: -1; font-size: 12px; font-weight: 600; color: var(--cb-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.stat .v { font-size: 26px; font-weight: 700; letter-spacing: -.01em; color: var(--cb-ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stat .s { font-size: 12px; color: var(--cb-muted); margin-top: 4px; }
 .heat-card { padding: 16px 18px 12px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); margin-bottom: 16px; }
 .heat-scroll { overflow-x: auto; }
@@ -215,7 +217,7 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .heat-legend i { width: 11px; height: 11px; border-radius: 2.5px; display: inline-block; }
 .act-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .act-grid .panel { padding: 20px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); }
-.act-grid .panel h3 { margin: 0 0 14px; font-size: 15px; }
+.act-grid .panel h3 { margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--cb-muted); text-transform: uppercase; letter-spacing: .05em; }
 .lang-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; margin-bottom: 14px; }
 .lang-bar span { flex-basis: 0; min-width: 3px; }
 .lang-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 14px; }
