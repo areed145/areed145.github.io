@@ -53,8 +53,8 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 .site-header .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--cb-ink); font-weight: 700; letter-spacing: -.01em; }
 .brand:hover { text-decoration: none; }
-.brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-  background: var(--cb-ink); color: var(--cb-bg); font: 700 13px/1 var(--font-mono); box-shadow: var(--cb-glow); }
+.brand-mark { width: 32px; height: 32px; border-radius: 50%; display: block; object-fit: cover;
+  background: #1c1c1c; box-shadow: 0 0 0 1px var(--cb-line), var(--cb-glow); }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a, .icon-btn { color: var(--cb-muted); padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 500;
   transition: background .15s, color .15s; }
