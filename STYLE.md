@@ -44,8 +44,10 @@ These apply only where colour tells data apart.
 | --- | --- | --- |
 | Good, beat, us | `#1d4ed8` | `#1e90ff` |
 | Bad, missed, them | `#c2410c` | `#ff8b39` |
-| Heatmap ramp | `--cb-chip` to `#0d9488` | `--cb-chip` to `#ff1493` |
+| Heatmap and gradient ramp, low to medium to high | `#01c7fc` to `#ffbc1c` to `#e63b7a` | same |
 
+- Empty cells use `--cb-chip`. The three-stop ramp matches Coconut Barometer's low, medium and high
+  settings, so heatmaps, density maps and bar gradients read the same on every site.
 - The good/bad pair is blue and orange, never red and green. It holds up for colour-blind viewers.
 - When you need categorical colours, for example a languages bar, use this six-colour order.
   Light: `#db2777 #0063dc #7c3aed #0d9488 #b45309 #ea580c`. Dark (Synthwave):
