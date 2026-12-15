@@ -90,7 +90,7 @@ code, .mono { font-family: var(--font-mono); font-size: .9em; }
 .chips li { font-size: 13px; color: var(--cb-muted); background: var(--cb-card); border: 1px solid var(--cb-line); padding: 5px 11px; border-radius: 999px; }
 
 /* Sections */
-section { padding: 40px 0; }
+section { padding: 40px 0; scroll-margin-top: 64px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px;
   padding-bottom: 10px; border-bottom: 2px solid var(--cb-line); }
 .section-head h2 { margin: 0; font-size: 22px; letter-spacing: -.015em; }
