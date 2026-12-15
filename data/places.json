@@ -1,0 +1,7 @@
+{
+  "_note": "Places for the map on the home page. kinds: lived, worked, visited (one or more). years and note are optional.",
+  "places": [
+    { "name": "Houston, TX", "lat": 29.7604, "lng": -95.3698, "kinds": ["lived", "worked"] },
+    { "name": "Austin, TX", "lat": 30.2849, "lng": -97.7341, "kinds": ["lived"], "note": "University of Texas at Austin" }
+  ]
+}
