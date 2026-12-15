@@ -41,14 +41,11 @@
   function drawCountries() {
     countryLayer.clearLayers();
     if (!countries || !active.visited) return;
-    // Each country gets one of the six palette colours (--sw-1..6), cycling through the list.
-    var palette = [1, 2, 3, 4, 5, 6].map(function (i) { return css("--sw-" + i); });
-    var colour = function (f) { return palette[countries.features.indexOf(f) % palette.length]; };
+    var fill = css("--map-visited");
     L.geoJSON(countries, {
-      style: function (f) { var c = colour(f); return { color: c, weight: 1, opacity: 0.9, fillColor: c, fillOpacity: isDark() ? 0.38 : 0.32 }; },
-      pointToLayer: function (f, ll) { var c = colour(f); return L.circleMarker(ll, { radius: 4, weight: 1, color: c, fillColor: c, fillOpacity: 0.9 }); },
+      style: function () { return { color: fill, weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: isDark() ? 0.38 : 0.32 }; },
+      pointToLayer: function (f, ll) { return L.circleMarker(ll, { radius: 4, weight: 1, color: fill, fillColor: fill, fillOpacity: 0.9 }); },
       onEachFeature: function (f, layer) {
-        var fill = colour(f);
         layer.bindTooltip(esc(f.properties.name), { sticky: true });
         if (layer.getBounds && tiny(layer)) {
           L.circleMarker(layer.getBounds().getCenter(), { radius: 4, weight: 1, color: fill, fillColor: fill, fillOpacity: 0.9 })
