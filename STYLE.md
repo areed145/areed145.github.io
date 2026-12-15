@@ -116,7 +116,9 @@ Coconut Barometer names are on the left. Static pages and the docs use the `--cb
 
 ## Shared frame (every site)
 
-- A header on `--bg` with a hairline bottom border, sticky where the page scrolls.
+- A header bar 60px tall on `--bg`, with a 1px hairline bottom border (61px in all), sticky where the page
+  scrolls. MkDocs sites set `.md-header__inner { height: 60px }`, keep the logo at 36px and put the tabs in their
+  own row below.
 - On the left, the brand: the round avatar (`https://areed145.github.io/assets/avatar.png`, 32px
   circle) and the site name, with no logo marks or monograms.
 - An **All projects** pill linking to `https://areed145.github.io/`, showing a 20px avatar. Below
