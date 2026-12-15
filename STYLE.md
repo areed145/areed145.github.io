@@ -7,8 +7,8 @@ file, this file wins.
 ## Principles
 
 - **Restrained.** Neutral surfaces, one accent. Use colour to carry meaning, not to decorate.
-- **Grafana feel.** Dark mode uses Grafana's dark neutrals with Synthwave pink. There's one blue in dark mode:
-  the Homelab docs cyan `#36e8ff`.
+- **Grafana feel.** Dark mode uses Grafana's dark neutrals. The accent is the Homelab docs cyan `#36e8ff`,
+  the one blue in dark mode. Synthwave pink `#ff1493` comes second.
 - **Same frame everywhere.** Every site shares the header, the avatar, the "All projects" link,
   the fonts and the light and dark behaviour, so they read as one family.
 - **No outside dependencies you can't control.** Vendor libraries into the repo. Don't use tile
@@ -27,14 +27,15 @@ Use CSS custom properties. Don't hard-code hex values in components.
 | `--cb-muted` | `#6f6a65` | `#9a9bab` | Secondary text, labels, axes |
 | `--cb-line` | `#e4e1dc` | `#2c2e35` | Hairline borders, grid lines |
 | `--cb-chip` | `#efede9` | `#22252b` | Chips, hover fills, empty heatmap cells |
-| `--cb-accent` | `#0063dc` | `#ff1493` | The one accent: links, current nav item, key numbers |
-| `--cb-accent-soft` | `#e6effc` | `#411a34` | Tinted background behind accent text |
+| `--cb-accent` | `#0063dc` | `#36e8ff` | The one accent: links, current nav item, key numbers |
+| `--cb-accent-soft` | `#e6effc` | `#163237` | Tinted background behind accent text |
 
 **Accent rules**
 - Use one accent per page. Cards, chips, panels and stat tiles use the accent or neutrals, never a
   rotating palette.
-- Reserve the Synthwave gradient (`#ff1493` to `#36e8ff`) for the one hero phrase on the home
+- Reserve the Synthwave gradient (`#36e8ff` to `#ff1493`) for the one hero phrase on the home
   page, in dark mode only.
+- Text on a filled accent background is `#111217` in dark mode, since white is unreadable on cyan.
 - A hover can add a faint accent glow in dark mode. Light mode gets a shadow lift.
 
 ## Data colours
@@ -52,7 +53,7 @@ These apply only where colour tells data apart.
 - The good/bad pair is blue and orange, never red and green. It holds up for colour-blind viewers.
 - When you need categorical colours, for example a languages bar, use this six-colour order.
   Light: `#db2777 #0063dc #7c3aed #0d9488 #b45309 #ea580c`. Dark (Synthwave):
-  `#ff1493 #36e8ff #b967ff #ffbc1c #7ee787 #ff8b39`. Show "Other" in `--cb-muted`.
+  `#36e8ff #ff1493 #b967ff #ffbc1c #7ee787 #ff8b39`. Show "Other" in `--cb-muted`.
 - Maps use one colour per kind. Areas are a single fill. Pins use the accent. Don't give each
   country its own colour.
 

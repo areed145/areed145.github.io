@@ -1,6 +1,6 @@
 /*
  * areed145 shared theme. Dark mode uses Grafana's dark neutrals (canvas #111217, panels #181b1f,
- * as in Coconut Barometer) with the Synthwave accents from @grafana/data (hot pink, dodger blue).
+ * as in Coconut Barometer). Accent is the Homelab docs cyan #36e8ff; Synthwave hot pink #ff1493 is second.
  * The same tokens as Coconut Barometer's app.css and the Homelab docs (homelab-public/docs/stylesheets/extra.css),
  * so the home page and every project site read as one family. Light by default, dark when the system asks
  * or when the toggle sets data-theme="dark" on <html>.
@@ -18,17 +18,17 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #d8d9e0; --cb-muted: #9a9bab;
-    --cb-line: #2c2e35; --cb-chip: #22252b; --cb-accent: #ff1493; --cb-accent-soft: #411a34;
+    --cb-line: #2c2e35; --cb-chip: #22252b; --cb-accent: #36e8ff; --cb-accent-soft: #163237;
     --cb-shadow: 0 1px 4px rgba(0,0,0,.5); --cb-shadow-lift: 0 10px 30px rgba(0,0,0,.55);
-    --cb-glow: 0 0 0 1px rgba(255,20,147,.45), 0 0 24px rgba(255,20,147,.18);
+    --cb-glow: 0 0 0 1px rgba(54,232,255,.45), 0 0 24px rgba(54,232,255,.18);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #d8d9e0; --cb-muted: #9a9bab;
-  --cb-line: #2c2e35; --cb-chip: #22252b; --cb-accent: #ff1493; --cb-accent-soft: #411a34;
+  --cb-line: #2c2e35; --cb-chip: #22252b; --cb-accent: #36e8ff; --cb-accent-soft: #163237;
   --cb-shadow: 0 1px 4px rgba(0,0,0,.5); --cb-shadow-lift: 0 10px 30px rgba(0,0,0,.55);
-  --cb-glow: 0 0 0 1px rgba(255,20,147,.45), 0 0 24px rgba(255,20,147,.18);
+  --cb-glow: 0 0 0 1px rgba(54,232,255,.45), 0 0 24px rgba(54,232,255,.18);
   color-scheme: dark;
 }
 
@@ -173,18 +173,18 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .map-meta { color: var(--cb-muted); font-size: 13px; margin-top: 4px; }
 
 /* Synthwave: the hero accent uses Grafana's brand gradient (pink to dodger blue) in dark mode */
-:root[data-theme="dark"] .hero h1 .accent { background: linear-gradient(90deg, #ff1493 0%, #36e8ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme="dark"] .hero h1 .accent { background: linear-gradient(90deg, #36e8ff 0%, #ff1493 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero h1 .accent { background: linear-gradient(90deg, #ff1493 0%, #36e8ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  :root:not([data-theme="light"]) .hero h1 .accent { background: linear-gradient(90deg, #36e8ff 0%, #ff1493 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 }
 
 /* Six-colour palette, used only where colours must tell things apart (the languages bar).
  * Dark mode is Synthwave: Grafana's #FF1493 with the Homelab docs cyan #36E8FF and the Coconut Barometer amber, plus violet, green and orange.
  * Cards and stats use the single accent. */
 :root { --sw-1: #db2777; --sw-2: #0063dc; --sw-3: #7c3aed; --sw-4: #0d9488; --sw-5: #b45309; --sw-6: #ea580c; }
-:root[data-theme="dark"] { --sw-1: #ff1493; --sw-2: #36e8ff; --sw-3: #b967ff; --sw-4: #ffbc1c; --sw-5: #7ee787; --sw-6: #ff8b39; }
+:root[data-theme="dark"] { --sw-1: #36e8ff; --sw-2: #ff1493; --sw-3: #b967ff; --sw-4: #ffbc1c; --sw-5: #7ee787; --sw-6: #ff8b39; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --sw-1: #ff1493; --sw-2: #36e8ff; --sw-3: #b967ff; --sw-4: #ffbc1c; --sw-5: #7ee787; --sw-6: #ff8b39; }
+  :root:not([data-theme="light"]) { --sw-1: #36e8ff; --sw-2: #ff1493; --sw-3: #b967ff; --sw-4: #ffbc1c; --sw-5: #7ee787; --sw-6: #ff8b39; }
 }
 .grid .card, .stats .stat { --c: var(--cb-accent); }
 .grid .card .card-icon { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
