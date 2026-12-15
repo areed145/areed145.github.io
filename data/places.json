@@ -1,0 +1,13 @@
+{
+  "_note": "Pins on the home page map. kinds: lived and/or worked. years and note are optional. Countries visited are shaded from data/visited.geojson.",
+  "places": [
+    { "name": "Houston, TX", "lat": 29.7604, "lng": -95.3698, "kinds": ["lived", "worked"] },
+    { "name": "Austin, TX", "lat": 30.2672, "lng": -97.7431, "kinds": ["lived", "worked"] },
+    { "name": "Dallas, TX", "lat": 32.7767, "lng": -96.7970, "kinds": ["lived", "worked"] },
+    { "name": "Fort Worth, TX", "lat": 32.7555, "lng": -97.3308, "kinds": ["lived", "worked"] },
+    { "name": "Bakersfield, CA", "lat": 35.3733, "lng": -119.0187, "kinds": ["lived", "worked"] },
+    { "name": "Budapest, Hungary", "lat": 47.4979, "lng": 19.0402, "kinds": ["lived", "worked"] },
+    { "name": "San Ignacio, Belize", "lat": 17.1561, "lng": -89.0714, "kinds": ["lived", "worked"] },
+    { "name": "Malongo, Cabinda, Angola", "lat": -5.42, "lng": 12.19, "kinds": ["lived", "worked"] }
+  ]
+}

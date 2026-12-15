@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/theme.css?v=3">
   <script>
     // Apply a saved light/dark choice before first paint.
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -27,10 +28,11 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Adam Reeder, home"><img class="brand-mark" src="assets/avatar.png" alt="" width="32" height="32">areed145</a>
+      <a class="brand" href="/" aria-label="Adam Reeder, home"><img class="brand-mark" src="assets/avatar.png?v=3" alt="" width="32" height="32">areed145</a>
       <nav class="nav" aria-label="Main">
         <a href="#projects">Projects</a>
         <a href="/cv/">CV</a>
+        <a href="#places" class="hide-sm">Map</a>
         <a href="#about" class="hide-sm">About</a>
         <a href="https://github.com/areed145">GitHub</a>
       </nav>
@@ -125,6 +127,20 @@
         </div>
       </section>
 
+      <section id="places" aria-labelledby="places-title">
+        <div class="section-head">
+          <h2 id="places-title">Places</h2>
+          <p>Where I've lived, worked and travelled</p>
+        </div>
+        <div class="map-card">
+          <div class="map-filters" role="group" aria-label="Show on the map">
+            <button class="map-filter" type="button" data-kind="lived worked" aria-pressed="true"><span class="sw map-lived"></span>Lived &amp; worked <span class="n"></span></button>
+            <button class="map-filter" type="button" data-kind="visited" aria-pressed="true"><span class="sw map-visited"></span>Countries visited <span class="n"></span></button>
+          </div>
+          <div id="places-map" class="places-map" role="region" aria-label="Map of places"></div>
+        </div>
+      </section>
+
       <section id="about" aria-labelledby="about-title">
         <div class="section-head">
           <h2 id="about-title">About</h2>
@@ -146,6 +162,8 @@
     </div>
   </footer>
 
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/places.js?v=5"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("theme-toggle").addEventListener("click", function () {
