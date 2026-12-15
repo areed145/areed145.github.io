@@ -60,8 +60,10 @@ Coconut Barometer names are on the left. Static pages and the docs use the `--cb
 | `--chart-6` | `#0d9488` | `#fbbf24` | Sixth series, only when five aren't enough |
 | Ramp | `#01c7fc` → `#ffbc1c` → `#e63b7a` | same | Heatmaps and anything showing an amount |
 
-- Up and down use `--ok` and `--warn`, as in Coconut's `.up` and `.down`. Keep `--no` for real
-  failures.
+- Up and down text (a +3.2 or −1.4) uses `--ok` and `--warn`, as in Coconut's `.up` and `.down`.
+  Keep `--no` for real failures.
+- Two-sided charts, such as us against them or beat against missed, use `--chart-1` and
+  `--chart-2`, so cyan always comes before pink.
 - Use the chart colours in order. Show "Other" in `--muted`. Most charts need one or two.
 - The ramp is Coconut Barometer's low, medium and high gradient. Empty cells use `--surface-2`.
 - Maps use one colour per kind. Areas are a single `--chart-1` fill and pins use `--chart-2`.
