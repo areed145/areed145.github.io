@@ -249,3 +249,29 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
   .timeline li::before { left: 0; }
   .timeline .when { text-align: left; }
 }
+
+/* Inside the projects: sub-cards for a page of a site. A title, a subtitle and a muted picture behind; no data. */
+.tour-group + .tour-group { margin-top: 28px; }
+.tour-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.tour-head h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--cb-muted); text-transform: uppercase; letter-spacing: .05em; }
+.tour-head .links { display: inline-flex; gap: 16px; }
+.tour-head a { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; }
+.tour-head a svg { width: 14px; height: 14px; }
+.subgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.sub { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 6px; min-height: 160px;
+  padding: 20px 22px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); color: var(--cb-ink);
+  transition: border-color .15s, box-shadow .15s; }
+.sub:hover { text-decoration: none; border-color: var(--cb-accent); box-shadow: var(--cb-shadow-lift); }
+.sub-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .5; filter: saturate(.85);
+  transition: opacity .2s; }
+.sub::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, var(--cb-card) 0%, color-mix(in srgb, var(--cb-card) 60%, transparent) 45%, color-mix(in srgb, var(--cb-card) 15%, transparent) 100%); }
+.sub:hover .sub-bg { opacity: .65; }
+.sub-t { font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.sub-s { font-size: 15px; color: var(--cb-muted); max-width: 30ch; }
+:root:not([data-theme="dark"]) .sub-bg { opacity: .22; }
+:root:not([data-theme="dark"]) .sub:hover .sub-bg { opacity: .32; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sub-bg { opacity: .5; }
+  :root:not([data-theme="light"]) .sub:hover .sub-bg { opacity: .65; }
+}
