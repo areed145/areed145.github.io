@@ -178,26 +178,19 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
   :root:not([data-theme="light"]) .hero h1 .accent { background: linear-gradient(90deg, #ff1493 0%, #1e90ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 }
 
-/* Varying accents: a six-colour palette cycled across cards, chips, panels and map countries.
- * Dark mode is Synthwave: Grafana's #FF1493 and #1E90FF plus neon violet, cyan, yellow and orange. */
+/* Six-colour palette, used only where colours must tell things apart (the languages bar).
+ * Dark mode is Synthwave: Grafana's #FF1493 and #1E90FF plus neon violet, cyan, yellow and orange.
+ * Cards and stats use the single accent. */
 :root { --sw-1: #db2777; --sw-2: #0063dc; --sw-3: #7c3aed; --sw-4: #0d9488; --sw-5: #b45309; --sw-6: #ea580c; }
 :root[data-theme="dark"] { --sw-1: #ff1493; --sw-2: #1e90ff; --sw-3: #b967ff; --sw-4: #36f9f6; --sw-5: #fede5d; --sw-6: #ff8b39; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --sw-1: #ff1493; --sw-2: #1e90ff; --sw-3: #b967ff; --sw-4: #36f9f6; --sw-5: #fede5d; --sw-6: #ff8b39; }
 }
-.grid .card:nth-child(6n+1), .chips li:nth-child(6n+1), .about .panel:nth-child(6n+1) { --c: var(--sw-1); }
-.grid .card:nth-child(6n+2), .chips li:nth-child(6n+2), .about .panel:nth-child(6n+2) { --c: var(--sw-2); }
-.grid .card:nth-child(6n+3), .chips li:nth-child(6n+3), .about .panel:nth-child(6n+3) { --c: var(--sw-3); }
-.grid .card:nth-child(6n+4), .chips li:nth-child(6n+4), .about .panel:nth-child(6n+4) { --c: var(--sw-4); }
-.grid .card:nth-child(6n+5), .chips li:nth-child(6n+5), .about .panel:nth-child(6n+5) { --c: var(--sw-5); }
-.grid .card:nth-child(6n+6), .chips li:nth-child(6n+6), .about .panel:nth-child(6n+6) { --c: var(--sw-6); }
+.grid .card, .stats .stat { --c: var(--cb-accent); }
 .grid .card .card-icon { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
 .grid .card .go, .grid .card .tag.live { color: var(--c); }
 .grid .card .tag.live { background: color-mix(in srgb, var(--c) 16%, transparent); }
 .grid .card:hover { border-color: var(--c); box-shadow: var(--cb-shadow-lift), 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 0 24px color-mix(in srgb, var(--c) 18%, transparent); }
-.chips li { color: var(--c); border-color: color-mix(in srgb, var(--c) 40%, var(--cb-line)); }
-.about .panel { border-top: 3px solid var(--c); }
-.about .panel h3 { color: var(--c); }
 
 
 /* Activity: metric cards, contribution heatmap, languages, recent repos (assets/activity.js). */
@@ -206,10 +199,6 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --heat: #ff1493; } }
 .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .stat { padding: 16px 18px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); position: relative; overflow: hidden; }
-.stat::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--c); }
-.stats .stat:nth-child(6n+1) { --c: var(--sw-1); } .stats .stat:nth-child(6n+2) { --c: var(--sw-2); }
-.stats .stat:nth-child(6n+3) { --c: var(--sw-3); } .stats .stat:nth-child(6n+4) { --c: var(--sw-4); }
-.stats .stat:nth-child(6n+5) { --c: var(--sw-5); } .stats .stat:nth-child(6n+6) { --c: var(--sw-6); }
 .stat .v { font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: var(--c); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .stat .k { font-size: 14px; color: var(--cb-ink); margin-top: 2px; }
 .stat .s { font-size: 12px; color: var(--cb-muted); margin-top: 4px; }
