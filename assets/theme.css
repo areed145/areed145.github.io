@@ -193,10 +193,9 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .grid .card:hover { border-color: var(--c); box-shadow: var(--cb-shadow-lift), 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 0 24px color-mix(in srgb, var(--c) 18%, transparent); }
 
 
+/* Heatmap ramp: Coconut Barometer low / medium / high (blue, amber, pink). */
 /* Activity: metric cards, contribution heatmap, languages, recent repos (assets/activity.js). */
-:root { --heat: #0d9488; }
-:root[data-theme="dark"] { --heat: #ff1493; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --heat: #ff1493; } }
+:root { --heat-low: #01c7fc; --heat-mid: #ffbc1c; --heat-high: #e63b7a; }
 .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .stat { padding: 16px 18px; border-radius: var(--radius); background: var(--cb-card); border: 1px solid var(--cb-line); position: relative; overflow: hidden; }
 .stat .v { font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: var(--c); line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -207,10 +206,10 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .heat { display: block; margin: 0 auto; }
 .heat .lbl { font: 500 10px var(--font-mono); fill: var(--cb-muted); }
 .heat .lv0, .heat-legend .lv0 { fill: var(--cb-chip); background: var(--cb-chip); }
-.heat .lv1, .heat-legend .lv1 { fill: color-mix(in srgb, var(--heat) 28%, var(--cb-chip)); background: color-mix(in srgb, var(--heat) 28%, var(--cb-chip)); }
-.heat .lv2, .heat-legend .lv2 { fill: color-mix(in srgb, var(--heat) 52%, var(--cb-chip)); background: color-mix(in srgb, var(--heat) 52%, var(--cb-chip)); }
-.heat .lv3, .heat-legend .lv3 { fill: color-mix(in srgb, var(--heat) 76%, var(--cb-chip)); background: color-mix(in srgb, var(--heat) 76%, var(--cb-chip)); }
-.heat .lv4, .heat-legend .lv4 { fill: var(--heat); background: var(--heat); }
+.heat .lv1, .heat-legend .lv1 { fill: var(--heat-low); background: var(--heat-low); }
+.heat .lv2, .heat-legend .lv2 { fill: var(--heat-mid); background: var(--heat-mid); }
+.heat .lv3, .heat-legend .lv3 { fill: color-mix(in srgb, var(--heat-mid), var(--heat-high)); background: color-mix(in srgb, var(--heat-mid), var(--heat-high)); }
+.heat .lv4, .heat-legend .lv4 { fill: var(--heat-high); background: var(--heat-high); }
 .heat-legend { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--cb-muted); }
 .heat-legend .scale { display: inline-flex; align-items: center; gap: 3px; }
 .heat-legend i { width: 11px; height: 11px; border-radius: 2.5px; display: inline-block; }
