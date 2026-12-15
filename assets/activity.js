@@ -77,7 +77,7 @@
 
   function languages(list) {
     var bar = document.getElementById("lang-bar"), ul = document.getElementById("lang-list");
-    var color = function (l, i) { return l.name === "Other" ? "var(--cb-muted)" : "var(--sw-" + ((i % 6) + 1) + ")"; };
+    var color = function (l, i) { return l.name === "Other" ? "var(--cb-muted)" : "var(--cb-chart-" + ((i % 6) + 1) + ")"; };
     bar.innerHTML = list.map(function (l, i) {
       return '<span style="flex-grow:' + l.share + ";background:" + color(l, i) + '" title="' + esc(l.name) + '"></span>';
     }).join("");
