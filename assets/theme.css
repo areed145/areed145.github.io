@@ -190,6 +190,10 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 /* Cards use the single accent. Categorical colours (--cb-chart-N) are only for data, such as the languages bar. */
 .grid .card { --c: var(--cb-accent); }
 .grid .card .card-icon { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+/* Projects with their own logo show it in place of the line icon. */
+.grid .card .card-icon.logo { background: none; overflow: hidden; }
+.card-icon.logo img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: inherit; }
+.grid .card .card-icon.logo.tile { background: #22252b; box-shadow: inset 0 0 0 1px #3a3e46; padding: 4px; }
 .grid .card .go, .grid .card .tag.live { color: var(--c); }
 .grid .card .tag.live { background: color-mix(in srgb, var(--c) 16%, transparent); }
 .grid .card:hover { border-color: var(--c); box-shadow: var(--cb-shadow-lift); }
