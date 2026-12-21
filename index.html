@@ -99,6 +99,46 @@
             <p>Entity resolution and relationships as a service: sources push records, and Lattice keeps one graph of which records are the same thing and how things connect.</p>
             <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
+          <a class="card" href="/relay/">
+            <div class="card-top">
+              <span class="card-icon logo"><img src="assets/logos/relay.svg" alt="" width="42" height="42"></span>
+              <div><h3>Relay</h3><div class="kind">docs · messaging on NATS</div></div>
+            </div>
+            <p>The message bus for every service and site: one envelope, subjects you can guess, schema checks on publish, and store and forward when a link drops.</p>
+            <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="https://github.com/areed145/dispatch">
+            <div class="card-top">
+              <span class="card-icon logo"><img src="assets/logos/dispatch.svg" alt="" width="42" height="42"></span>
+              <div><h3>Dispatch</h3><div class="kind">repo · work system</div></div>
+            </div>
+            <p>The work system: cases, tasks, queues, SLAs and escalation, started from events on Relay.</p>
+            <div class="foot"><span class="tag">Early</span><span class="go">View the repo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="https://github.com/areed145/helm">
+            <div class="card-top">
+              <span class="card-icon logo"><img src="assets/logos/helm.svg" alt="" width="42" height="42"></span>
+              <div><h3>Helm</h3><div class="kind">repo · control</div></div>
+            </div>
+            <p>Safe, approval-gated commands to equipment, with interlocks, limits, dry runs and an audit log.</p>
+            <div class="foot"><span class="tag">Early</span><span class="go">View the repo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="https://github.com/areed145/seer">
+            <div class="card-top">
+              <span class="card-icon logo"><img src="assets/logos/seer.svg" alt="" width="42" height="42"></span>
+              <div><h3>Seer</h3><div class="kind">repo · agents and knowledge</div></div>
+            </div>
+            <p>Agents that reason over the other pieces, and a memory of lessons learned.</p>
+            <div class="foot"><span class="tag">Early</span><span class="go">View the repo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="https://github.com/areed145/conn">
+            <div class="card-top">
+              <span class="card-icon logo"><img src="assets/logos/conn.svg" alt="" width="42" height="42"></span>
+              <div><h3>Conn</h3><div class="kind">repo · console</div></div>
+            </div>
+            <p>The unified console: one screen over Lattice, Relay, Sigint, Dispatch, Helm and Seer.</p>
+            <div class="foot"><span class="tag">Early</span><span class="go">View the repo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
           <a class="card" href="https://kk6gpv.net/">
             <div class="card-top">
               <span class="card-icon logo tile"><img src="assets/logos/coconut-barometer.png" alt="" width="42" height="42"></span>
@@ -199,6 +239,16 @@
             <a class="sub" href="/lattice/screens/#ontology"><img class="sub-bg" src="assets/shots/lt-ontology.jpg" alt="" loading="lazy"><span class="sub-t">Ontology</span><span class="sub-s">What a namespace declares against what its sources send</span></a>
             <a class="sub" href="/lattice/workflows/discovery/"><img class="sub-bg" src="assets/shots/lt-discovered.jpg" alt="" loading="lazy"><span class="sub-t">Discovery</span><span class="sub-s">A new source joins existing entities on shared identifiers</span></a>
             <a class="sub" href="/lattice/screens/#history"><img class="sub-bg" src="assets/shots/lt-history.jpg" alt="" loading="lazy"><span class="sub-t">History</span><span class="sub-s">Every new, merged, split and retired id as an event</span></a>
+          </div>
+        </div>
+        <div class="tour-group">
+          <div class="tour-head"><h3>Relay</h3><span class="links"><a href="/relay/how-it-works/">Concepts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/relay/">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></div>
+          <p class="tour-lede">The messaging layer under Lattice, sigint and the services around them, at two houses and in an operations center alike. NATS JetStream underneath, with one envelope, a schema registry, store and forward between sites, and bridges for Home Assistant, MQTT and webhooks.</p>
+          <div class="subgrid">
+            <a class="sub" href="/relay/getting-started/console/"><img class="sub-bg" src="assets/shots/rl-live.jpg" alt="" loading="lazy" style="object-position:top left"><span class="sub-t">Live traffic</span><span class="sub-s">Every message on the bus as it happens, by subject and source</span></a>
+            <a class="sub" href="/relay/how-it-works/envelope/"><img class="sub-bg" src="assets/shots/rl-envelope.jpg" alt="" loading="lazy" style="object-position:top left"><span class="sub-t">The envelope</span><span class="sub-s">One header on every message: id, source, kind, time and entities</span></a>
+            <a class="sub" href="/relay/getting-started/console/"><img class="sub-bg" src="assets/shots/rl-consumers.jpg" alt="" loading="lazy" style="object-position:top left"><span class="sub-t">Consumers</span><span class="sub-s">Who is listening, and how far behind each one is</span></a>
+            <a class="sub" href="/relay/getting-started/console/"><img class="sub-bg" src="assets/shots/rl-dead.jpg" alt="" loading="lazy" style="object-position:top left"><span class="sub-t">Dead letters</span><span class="sub-s">Messages that couldn’t be delivered, with the reason</span></a>
           </div>
         </div>
         <div class="tour-group">
