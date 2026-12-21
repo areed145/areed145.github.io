@@ -280,3 +280,10 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
   :root:not([data-theme="light"]) .sub:hover .sub-bg { opacity: .65; }
 }
 .tour-lede { margin: -4px 0 14px; max-width: 75ch; font-size: 15px; color: var(--cb-muted); }
+
+/* Project groups: Ops OS, then everything else */
+.group-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 28px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--cb-line); }
+.section-head + .group-head { margin-top: 0; }
+.group-head h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: var(--cb-ink); }
+.group-head h3 .accent { color: var(--cb-accent); }
+.group-head p { margin: 0; color: var(--cb-muted); font-size: 14px; flex: 1 1 320px; }

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/theme.css?v=17">
+  <link rel="stylesheet" href="assets/theme.css?v=18">
   <script>
     // Apply a saved light/dark choice before first paint.
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -72,25 +72,8 @@
           <h2 id="projects-title">Projects</h2>
           <p>Docs, dashboards and write-ups hosted on GitHub Pages</p>
         </div>
+        <div class="group-head"><h3><span class="accent">Ops</span> OS</h3><p>Seven pieces that together run operations, at two houses and in an oil and gas operations center alike. Each owns one job and leaves the rest to the others.</p></div>
         <div class="grid">
-          <a class="card" href="/fuzer/">
-            <div class="card-top">
-              <span class="card-icon logo"><img src="assets/logos/fuzer.svg" alt="" width="42" height="42"></span>
-              <div><h3>fuzer</h3><div class="kind">docs · mkdocs</div></div>
-            </div>
-            <p>The asset data graph for oil and gas facilities: entity resolution across ERP, historian and P&amp;ID sources, plus the agents and workflows built on it.</p>
-            <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          </a>
-
-          <a class="card" href="/sigint/">
-            <div class="card-top">
-              <span class="card-icon logo"><img src="assets/logos/sigint.svg" alt="" width="42" height="42"></span>
-              <div><h3>sigint</h3><div class="kind">docs · python library</div></div>
-            </div>
-            <p>Anomaly detection and process monitoring for industrial historian data, with worked use cases for wells, compressors, pipelines and facilities.</p>
-            <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          </a>
-
           <a class="card" href="/lattice/">
             <div class="card-top">
               <span class="card-icon logo"><img src="assets/logos/lattice.svg" alt="" width="42" height="42"></span>
@@ -105,6 +88,14 @@
               <div><h3>Relay</h3><div class="kind">docs · messaging on NATS</div></div>
             </div>
             <p>The message bus for every service and site: one envelope, subjects you can guess, schema checks on publish, and store and forward when a link drops.</p>
+            <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="card" href="/sigint/">
+            <div class="card-top">
+              <span class="card-icon logo"><img src="assets/logos/sigint.svg" alt="" width="42" height="42"></span>
+              <div><h3>sigint</h3><div class="kind">docs · python library</div></div>
+            </div>
+            <p>Anomaly detection and process monitoring for industrial historian data, with worked use cases for wells, compressors, pipelines and facilities.</p>
             <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
           <a class="card" href="/dispatch/">
@@ -139,6 +130,17 @@
             <p>The unified console: one screen over Lattice, Relay, Sigint, Dispatch, Helm and Seer.</p>
             <div class="foot"><span class="tag">Early</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
+        </div>
+        <div class="group-head"><h3>Other projects</h3></div>
+        <div class="grid">
+          <a class="card" href="/fuzer/">
+            <div class="card-top">
+              <span class="card-icon logo"><img src="assets/logos/fuzer.svg" alt="" width="42" height="42"></span>
+              <div><h3>fuzer</h3><div class="kind">docs · mkdocs</div></div>
+            </div>
+            <p>The asset data graph for oil and gas facilities: entity resolution across ERP, historian and P&amp;ID sources, plus the agents and workflows built on it.</p>
+            <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
           <a class="card" href="https://kk6gpv.net/">
             <div class="card-top">
               <span class="card-icon logo tile"><img src="assets/logos/coconut-barometer.png" alt="" width="42" height="42"></span>
@@ -147,7 +149,6 @@
             <p>A personal site for browsing and organizing a Flickr library, with vision-model tagging and review, plus weather station and APRS pages.</p>
             <div class="foot"><span class="tag live">Live</span><span class="go">Open the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
-
           <a class="card" href="/homelab-public/">
             <div class="card-top">
               <span class="card-icon logo"><img src="assets/logos/homelab.svg" alt="" width="42" height="42"></span>
@@ -164,7 +165,6 @@
             <p>A pan-tilt camera that photographs storms as they roll in and low planes as they pass, aimed from live NWS radar and ADS-B, and calibrated from its own pictures.</p>
             <div class="foot"><span class="tag live">Live</span><span class="go">Read the docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
-
           <a class="card" href="/cv/">
             <div class="card-top">
               <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -173,7 +173,6 @@
             <p>Experience, education and skills, built from LaTeX on every change, with a downloadable PDF.</p>
             <div class="foot"><span class="tag live">Live</span><span class="go">View the CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
-
           <a class="card" href="/wx_scraper/">
             <div class="card-top">
               <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.5 12 3.5 3.5 0 0 1 17.5 19z"/></svg></span>
@@ -182,7 +181,6 @@
             <p>Python to fetch and plot high-resolution personal weather station data from Weather Underground.</p>
             <div class="foot"><span class="tag">Archived</span><span class="go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
-
           <a class="card" href="/dale-fantasy-analytics/">
             <div class="card-top">
               <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
@@ -199,34 +197,7 @@
           <h2 id="inside-title">Inside the projects</h2>
           <p>Jump straight to a page</p>
         </div>
-        <div class="tour-group">
-          <div class="tour-head"><h3>fuzer</h3><span class="links"><a href="/fuzer/tour/">Tour <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/fuzer/">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></div>
-          <p class="tour-lede">An asset data graph for oil and gas facilities. It resolves the same equipment across ERP, historian, P&amp;ID and log sources into one dated graph, and runs the work, planning and AI agents on top of it. Shown on Okan, a fictional field with synthetic data.</p>
-          <div class="subgrid">
-            <a class="sub" href="/fuzer/tour/#tower"><img class="sub-bg" src="assets/shots/fz-home.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Tower</span><span class="sub-s">Open work at the places it's about, on the field map</span></a>
-            <a class="sub" href="/fuzer/tour/#work"><img class="sub-bg" src="assets/shots/fz-board.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Work</span><span class="sub-s">Every case and job, ranked by value</span></a>
-            <a class="sub" href="/fuzer/tour/#plan"><img class="sub-bg" src="assets/shots/fz-schedule.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Plan</span><span class="sub-s">Schedules, turnarounds and crew load</span></a>
-            <a class="sub" href="/fuzer/tour/#explore"><img class="sub-bg" src="assets/shots/fz-entity.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Asset pages</span><span class="sub-s">Each piece of equipment across ERP, historian and P&amp;ID</span></a>
-            <a class="sub" href="/fuzer/tour/#explore"><img class="sub-bg" src="assets/shots/fz-scene-3d.jpg" alt="" loading="lazy" style="object-position:center"><span class="sub-t">3D</span><span class="sub-s">The facility drawn as a schematic, colored by status</span></a>
-            <a class="sub" href="/fuzer/tour/#ops-iq-and-reports"><img class="sub-bg" src="assets/shots/fz-ask.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Ops IQ</span><span class="sub-s">Ask the plant a question, answered from the graph</span></a>
-            <a class="sub" href="/fuzer/data-model/"><img class="sub-bg" src="assets/shots/fz-ontology.jpg" alt="" loading="lazy" style="object-position:center"><span class="sub-t">Ontology</span><span class="sub-s">Every kind and link in the asset graph</span></a>
-            <a class="sub" href="/fuzer/tour/#ops-iq-and-reports"><img class="sub-bg" src="assets/shots/fz-daily-report.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Reports</span><span class="sub-s">Daily operations, downtime and metrics</span></a>
-          </div>
-        </div>
-        <div class="tour-group">
-          <div class="tour-head"><h3>sigint</h3><span class="links"><a href="/sigint/use-cases/">Use cases <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/sigint/">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></div>
-          <p class="tour-lede">Time series anomaly detection and process monitoring for historian data such as PI: wells, compressors, pumps, pipelines and process units. A Python library first, with the same functions as a REST service, an MCP server for agents and a CLI.</p>
-          <div class="subgrid">
-            <a class="sub" href="/sigint/screens/proposed/"><img class="sub-bg" src="assets/shots/an-health.jpg" alt="" loading="lazy"><span class="sub-t">Asset health</span><span class="sub-s">Every monitored asset scored, with the reason it changed</span></a>
-            <a class="sub" href="/sigint/screens/proposed/"><img class="sub-bg" src="assets/shots/an-alert.jpg" alt="" loading="lazy"><span class="sub-t">Alerts</span><span class="sub-s">Why it fired, what to check, and the forecast to the limit</span></a>
-            <a class="sub" href="/sigint/use-cases/10-three-stage-compressor/"><img class="sub-bg" src="assets/shots/an-detect.jpg" alt="" loading="lazy"><span class="sub-t">Detection</span><span class="sub-s">Injected faults against what the monitors caught</span></a>
-            <a class="sub" href="/sigint/use-cases/30-compressor-types/"><img class="sub-bg" src="assets/shots/an-surge.jpg" alt="" loading="lazy"><span class="sub-t">Compressors</span><span class="sub-s">Surge and control lines, and how close each machine runs</span></a>
-            <a class="sub" href="/sigint/use-cases/12-gas-lift-field/"><img class="sub-bg" src="assets/shots/an-gaslift.jpg" alt="" loading="lazy"><span class="sub-t">Gas-lift field</span><span class="sub-s">Virtual well tests and lift-gas allocation from facility totals</span></a>
-            <a class="sub" href="/sigint/use-cases/22-leak-detection/"><img class="sub-bg" src="assets/shots/an-leak.jpg" alt="" loading="lazy"><span class="sub-t">Leak detection</span><span class="sub-s">Locating a pipeline leak from pressure and flow</span></a>
-            <a class="sub" href="/sigint/use-cases/27-deferment/"><img class="sub-bg" src="assets/shots/an-deferment.jpg" alt="" loading="lazy"><span class="sub-t">Deferment</span><span class="sub-s">Lost production attributed to causes read from tags</span></a>
-            <a class="sub" href="/sigint/screens/proposed/"><img class="sub-bg" src="assets/shots/an-onboard.jpg" alt="" loading="lazy"><span class="sub-t">Onboarding</span><span class="sub-s">Checks a tag mapping against the data before you trust it</span></a>
-          </div>
-        </div>
+        <div class="group-head"><h3><span class="accent">Ops</span> OS</h3></div>
         <div class="tour-group">
           <div class="tour-head"><h3>Lattice</h3><span class="links"><a href="/lattice/workflows/">Workflows <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/lattice/">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></div>
           <p class="tour-lede">A domain-free entity resolution and relationship service. Clients push records and relations into a namespace, and its ontology says which identifiers match and which source wins. Ids stay stable, and every merge and split is an event. The docs walk through fuzer and the homelab as clients.</p>
@@ -249,6 +220,35 @@
             <a class="sub" href="/relay/how-it-works/envelope/"><img class="sub-bg" src="assets/shots/rl-envelope.jpg" alt="" loading="lazy" style="object-position:top left"><span class="sub-t">The envelope</span><span class="sub-s">One header on every message: id, source, kind, time and entities</span></a>
             <a class="sub" href="/relay/getting-started/console/"><img class="sub-bg" src="assets/shots/rl-consumers.jpg" alt="" loading="lazy" style="object-position:top left"><span class="sub-t">Consumers</span><span class="sub-s">Who is listening, and how far behind each one is</span></a>
             <a class="sub" href="/relay/getting-started/console/"><img class="sub-bg" src="assets/shots/rl-dead.jpg" alt="" loading="lazy" style="object-position:top left"><span class="sub-t">Dead letters</span><span class="sub-s">Messages that couldn’t be delivered, with the reason</span></a>
+          </div>
+        </div>
+        <div class="tour-group">
+          <div class="tour-head"><h3>sigint</h3><span class="links"><a href="/sigint/use-cases/">Use cases <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/sigint/">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></div>
+          <p class="tour-lede">Time series anomaly detection and process monitoring for historian data such as PI: wells, compressors, pumps, pipelines and process units. A Python library first, with the same functions as a REST service, an MCP server for agents and a CLI.</p>
+          <div class="subgrid">
+            <a class="sub" href="/sigint/screens/proposed/"><img class="sub-bg" src="assets/shots/an-health.jpg" alt="" loading="lazy"><span class="sub-t">Asset health</span><span class="sub-s">Every monitored asset scored, with the reason it changed</span></a>
+            <a class="sub" href="/sigint/screens/proposed/"><img class="sub-bg" src="assets/shots/an-alert.jpg" alt="" loading="lazy"><span class="sub-t">Alerts</span><span class="sub-s">Why it fired, what to check, and the forecast to the limit</span></a>
+            <a class="sub" href="/sigint/use-cases/10-three-stage-compressor/"><img class="sub-bg" src="assets/shots/an-detect.jpg" alt="" loading="lazy"><span class="sub-t">Detection</span><span class="sub-s">Injected faults against what the monitors caught</span></a>
+            <a class="sub" href="/sigint/use-cases/30-compressor-types/"><img class="sub-bg" src="assets/shots/an-surge.jpg" alt="" loading="lazy"><span class="sub-t">Compressors</span><span class="sub-s">Surge and control lines, and how close each machine runs</span></a>
+            <a class="sub" href="/sigint/use-cases/12-gas-lift-field/"><img class="sub-bg" src="assets/shots/an-gaslift.jpg" alt="" loading="lazy"><span class="sub-t">Gas-lift field</span><span class="sub-s">Virtual well tests and lift-gas allocation from facility totals</span></a>
+            <a class="sub" href="/sigint/use-cases/22-leak-detection/"><img class="sub-bg" src="assets/shots/an-leak.jpg" alt="" loading="lazy"><span class="sub-t">Leak detection</span><span class="sub-s">Locating a pipeline leak from pressure and flow</span></a>
+            <a class="sub" href="/sigint/use-cases/27-deferment/"><img class="sub-bg" src="assets/shots/an-deferment.jpg" alt="" loading="lazy"><span class="sub-t">Deferment</span><span class="sub-s">Lost production attributed to causes read from tags</span></a>
+            <a class="sub" href="/sigint/screens/proposed/"><img class="sub-bg" src="assets/shots/an-onboard.jpg" alt="" loading="lazy"><span class="sub-t">Onboarding</span><span class="sub-s">Checks a tag mapping against the data before you trust it</span></a>
+          </div>
+        </div>
+        <div class="group-head"><h3>Other projects</h3></div>
+        <div class="tour-group">
+          <div class="tour-head"><h3>fuzer</h3><span class="links"><a href="/fuzer/tour/">Tour <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/fuzer/">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></div>
+          <p class="tour-lede">An asset data graph for oil and gas facilities. It resolves the same equipment across ERP, historian, P&amp;ID and log sources into one dated graph, and runs the work, planning and AI agents on top of it. Shown on Okan, a fictional field with synthetic data.</p>
+          <div class="subgrid">
+            <a class="sub" href="/fuzer/tour/#tower"><img class="sub-bg" src="assets/shots/fz-home.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Tower</span><span class="sub-s">Open work at the places it's about, on the field map</span></a>
+            <a class="sub" href="/fuzer/tour/#work"><img class="sub-bg" src="assets/shots/fz-board.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Work</span><span class="sub-s">Every case and job, ranked by value</span></a>
+            <a class="sub" href="/fuzer/tour/#plan"><img class="sub-bg" src="assets/shots/fz-schedule.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Plan</span><span class="sub-s">Schedules, turnarounds and crew load</span></a>
+            <a class="sub" href="/fuzer/tour/#explore"><img class="sub-bg" src="assets/shots/fz-entity.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Asset pages</span><span class="sub-s">Each piece of equipment across ERP, historian and P&amp;ID</span></a>
+            <a class="sub" href="/fuzer/tour/#explore"><img class="sub-bg" src="assets/shots/fz-scene-3d.jpg" alt="" loading="lazy" style="object-position:center"><span class="sub-t">3D</span><span class="sub-s">The facility drawn as a schematic, colored by status</span></a>
+            <a class="sub" href="/fuzer/tour/#ops-iq-and-reports"><img class="sub-bg" src="assets/shots/fz-ask.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Ops IQ</span><span class="sub-s">Ask the plant a question, answered from the graph</span></a>
+            <a class="sub" href="/fuzer/data-model/"><img class="sub-bg" src="assets/shots/fz-ontology.jpg" alt="" loading="lazy" style="object-position:center"><span class="sub-t">Ontology</span><span class="sub-s">Every kind and link in the asset graph</span></a>
+            <a class="sub" href="/fuzer/tour/#ops-iq-and-reports"><img class="sub-bg" src="assets/shots/fz-daily-report.jpg" alt="" loading="lazy" style="object-position:top"><span class="sub-t">Reports</span><span class="sub-s">Daily operations, downtime and metrics</span></a>
           </div>
         </div>
         <div class="tour-group">
