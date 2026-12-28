@@ -286,4 +286,13 @@ section { padding: 40px 0; scroll-margin-top: 64px; }
 .section-head + .group-head { margin-top: 0; }
 .group-head h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: var(--cb-ink); }
 .group-head h3 .accent { color: var(--cb-accent); }
+.group-head h3.ops-logo { line-height: 0; align-self: center; }
+.group-head h3.ops-logo img { height: 40px; width: auto; margin: -4px 0 -4px -6px; }
+.ops-logo .on-dark { display: none; }
+:root[data-theme="dark"] .ops-logo .on-dark { display: inline; }
+:root[data-theme="dark"] .ops-logo .on-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ops-logo .on-dark { display: inline; }
+  :root:not([data-theme="light"]) .ops-logo .on-light { display: none; }
+}
 .group-head p { margin: 0; color: var(--cb-muted); font-size: 14px; flex: 1 1 320px; }
