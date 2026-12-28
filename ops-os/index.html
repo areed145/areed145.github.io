@@ -18,7 +18,7 @@ h2{font-size:clamp(28px,3.8vw,46px);line-height:1.1;letter-spacing:-.045em;text-
 :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 nav{position:sticky;top:0;z-index:5;background:#181b1f;border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:4px 22px;overflow-x:auto;scrollbar-width:none}
-nav b{color:var(--cy);margin-right:14px;white-space:nowrap}nav a{color:var(--mute);text-decoration:none;white-space:nowrap;flex:none;line-height:50px;border-bottom:3px solid transparent}
+nav b{position:sticky;left:0;z-index:1;flex:none;background:#181b1f;color:var(--cy);font-size:20px;letter-spacing:-.03em;line-height:49px;padding-right:18px;white-space:nowrap}.bn{color:var(--cy);font-size:clamp(26px,3vw,38px);line-height:1.1;font-weight:700;letter-spacing:-.04em;margin-bottom:14px}nav a{color:var(--mute);text-decoration:none;white-space:nowrap;flex:none;line-height:50px;border-bottom:3px solid transparent}
 nav a[aria-current]{color:var(--ink);border-color:var(--cy)}
 section{padding-block:clamp(56px,7vw,104px) 0}
 #home{padding-top:clamp(34px,4vw,60px)}
@@ -64,7 +64,7 @@ figure{margin:0;border:1.5px solid var(--line);border-radius:7px;padding:18px 20
 .lk{display:grid;list-style:none}.lk a{display:block;line-height:44px}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
 .bar{position:fixed;inset:auto 0 0;background:#181b1f;border-top:1px solid var(--line);font-size:14px;z-index:5}.bar .in{display:flex;gap:22px;line-height:44px;white-space:nowrap;overflow:hidden}.bar b{color:var(--cy);margin-right:7px}.bar button{background:none;border:0;color:var(--ink);padding:0;min-height:44px}
-@media(max-width:860px){.top,.rep,.md,.tri,.go{grid-template-columns:minmax(0,1fr)}nav b,.kb{display:none}nav .in{gap:20px}
+@media(max-width:860px){.top,.rep,.md,.tri,.go{grid-template-columns:minmax(0,1fr)}.kb{display:none}nav b{margin-right:0;padding-right:12px;box-shadow:-20px 0 #181b1f}nav .in{gap:20px}
 .top{gap:18px;margin-bottom:26px}h1{font-size:clamp(40px,12.6vw,72px)}h2{font-size:29px}section{padding-top:72px}
 fieldset{padding-inline:14px}.shell{border:0;padding:0}.shell>legend{padding:0 0 10px;color:var(--mute);font-weight:500;font-size:15px}
 .rep .r{order:-1}.hit{border-color:var(--cy)}.xtra{display:none}.num span{font-size:15px}.wells{grid-template-columns:repeat(8,1fr);gap:4px}#log{height:68px}canvas{height:140px}.ctl{gap:12px}
@@ -77,10 +77,10 @@ fieldset{padding-inline:14px}.shell{border:0;padding:0}.shell>legend{padding:0 0
 .pr details{padding:0}.pr summary{grid-template-columns:1fr auto;padding:14px 2px;gap:2px 12px}.pr summary span{font-size:14px;grid-column:1}.pr summary b{font-weight:500;line-height:1.4;grid-column:1}.pr summary::after{content:"+";color:var(--cy);font-size:22px;grid-area:1/2/3/3;align-self:center}.pr [open] summary::after{content:"−"}.pr p{padding:0 2px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<nav><div class="in"><b>ops os</b><a href="#home">1 Home</a><a href="#stories">2 Stories</a><a href="#pieces">3 Pieces</a><a href="#design">4 Design</a><a href="#control">5 Control</a><a href="#promises">6 Promises</a><a href="#roadmap">7 Roadmap</a><a href="#start">8 Start</a></div></nav>
+<nav><div class="in"><b>Ops OS</b><a href="#home">1 Home</a><a href="#stories">2 Stories</a><a href="#pieces">3 Pieces</a><a href="#design">4 Design</a><a href="#control">5 Control</a><a href="#promises">6 Promises</a><a href="#roadmap">7 Roadmap</a><a href="#start">8 Start</a></div></nav>
 <main>
 <section id="home"><div class="in">
-<div class="top"><h1>23 alarms.<br>One page.</h1><p class="lead">Ops OS is an ops center for sites that don't have one. Here a compressor stops, and the wells it feeds fail one by one. Ops OS opens one case and rings one person.</p></div>
+<div class="top"><div><p class="bn">Ops OS</p><h1>23 alarms.<br>One page.</h1></div><p class="lead">Ops OS is an ops center for sites that don't have one. Here a compressor stops, and the wells it feeds fail one by one. Ops OS opens one case and rings one person.</p></div>
 <fieldset class="on shell"><legend><em>▲</em> A recorded drill at a gas field</legend>
 <div class="ctl"><button class="key" id="play">Replay</button><input type="range" id="t" min="150" max="285" value="285" aria-label="Time in the drill"><span id="clk"></span></div>
 <div class="rep"><div class="l">
