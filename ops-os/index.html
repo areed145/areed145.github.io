@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ops OS</title>
+<meta name="description" content="An ops center for sites that don't have one. Ops OS notices trouble, rings the right person, and stays with it until it's fixed.">
+<meta property="og:title" content="Ops OS"><meta property="og:description" content="23 alarms. One page."><meta property="og:image" content="https://areed145.github.io/ops-os/share.jpg"><meta property="og:url" content="https://areed145.github.io/ops-os/">
+<link rel="icon" href="conn.webp" type="image/webp">
+<meta name="theme-color" content="#111217">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111217;--pan:#181b1f;--ink:#f3f1ee;--mute:#a2a5af;--line:#4a4f59;--cy:#36e8ff;--soft:#163237;--red:#ff8079;--am:#fbbf24;--ok:#4ade80}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:78px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;padding-bottom:52px;overflow-x:clip}
+a{color:var(--cy);text-underline-offset:4px}h1,h2,p,ul,dl,dd{margin:0;padding:0}
+h1{font-size:clamp(38px,6.4vw,84px);line-height:1.02;letter-spacing:-.055em;font-weight:700}
+h2{font-size:clamp(28px,3.8vw,46px);line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
+.in{max-width:1240px;margin:auto;padding-inline:max(3vw,16px)}
+.lead{color:#cfd1d8;max-width:58ch;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:#181b1f;border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:4px 22px;overflow-x:auto;scrollbar-width:none}
+nav b{color:var(--cy);margin-right:14px;white-space:nowrap}nav a{color:var(--mute);text-decoration:none;white-space:nowrap;flex:none;line-height:50px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--cy)}
+section{padding-block:clamp(56px,7vw,104px) 0}
+#home{padding-top:clamp(34px,4vw,60px)}
+.top{display:grid;grid-template-columns:1.1fr .9fr;gap:24px 60px;align-items:end;margin-bottom:34px}
+fieldset{border:1.5px solid var(--line);border-radius:7px;margin:0;padding:10px 18px 16px;background:none}
+fieldset.on{border-color:var(--cy)}
+legend{padding:0 9px;font-weight:700}legend em{font-style:normal;color:var(--red)}
+.rep{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.rep .l,.rep .r{display:grid;gap:14px;align-content:start}
+.rd{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}.rd b{color:var(--ink)}.rd .h b{color:var(--red)}.rd i{font-style:normal;color:var(--mute)}.rd .h i{color:var(--red)}
+canvas{display:block;width:100%;height:170px;margin-top:6px}
+.num{display:grid;grid-template-columns:repeat(3,1fr)}.num b{display:block;font-size:clamp(44px,5.4vw,72px);line-height:1;letter-spacing:-.06em}.num span{color:var(--mute);font-size:14px}.num div:first-child b{color:var(--red)}
+.wells{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;font-size:13px;text-align:center;margin-top:4px}
+.wells i{font-style:normal;background:#24272e;color:var(--mute);padding:5px 0;border-radius:3px}.wells .k{background:var(--red);color:#2b0705;font-weight:700}.wells .own{background:none;box-shadow:inset 0 0 0 1.5px var(--am);color:var(--am)}
+#log{height:164px;overflow:hidden;font-size:14px;display:flex;flex-direction:column;justify-content:flex-end;list-style:none}#log b{color:var(--cy);font-weight:500;margin-right:12px}
+.ctl{display:flex;gap:16px;align-items:center;margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+.key{background:var(--cy);color:#07191b;border:0;border-radius:5px;font-weight:700;min-height:44px;padding:0 18px;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--cy);height:44px;margin:0}#clk{font-weight:700;color:var(--cy)}
+.note{color:var(--mute);font-size:14px;margin-top:12px}
+.hd{display:grid;gap:14px;margin-bottom:28px}
+.md{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+.ls button{display:grid;grid-template-columns:1.2em 6.2em 1fr;width:100%;text-align:left;background:none;border:0;color:var(--ink);min-height:46px;align-items:center;padding:0 8px}
+.ls button span:last-child{color:var(--mute)}.ls button::before{content:"";color:var(--cy)}.ls [aria-pressed=true]{background:var(--soft)}.ls [aria-pressed=true]::before{content:"›";font-weight:700}
+.dt{display:grid;grid-template-columns:200px 1fr;gap:10px 28px;align-content:start;padding-top:8px}.dt img{width:200px}.dt dl{display:grid;gap:12px}.dt dt{color:var(--cy);font-size:14px}
+code{overflow-wrap:anywhere}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.flt button{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:5px;min-height:44px;padding:0 14px}.flt [aria-pressed=true]{border-color:var(--cy);background:var(--soft)}
+.pr{list-style:none}.pr li{border-top:1px solid #2c2f35}.pr li:first-child{border:0}
+.pr details{display:block;padding:12px 4px}.pr summary{display:grid;grid-template-columns:8.5em 1fr;gap:4px 22px;list-style:none;cursor:pointer}.pr summary::-webkit-details-marker{display:none}.pr p{color:var(--mute);font-size:15px;padding:4px 0 0 calc(8.5em*16/15 + 22px);max-width:92ch}
+.cmd{display:grid}.cmd div{display:grid;grid-template-columns:8em 1fr;padding:11px 0;border-top:1px solid #2c2f35}.cmd div:first-child{border:0}.cmd dt{color:var(--mute)}
+.stk{display:grid;gap:14px}
+.st{display:grid;grid-template-columns:minmax(300px,1fr) 2.35fr;grid-template-rows:auto auto 1fr;gap:14px 18px}.st .scr{grid-area:1/2/4/3}.st .ls button{grid-template-columns:1.2em 1.4em 1fr;min-height:38px}.st .ls button span:first-of-type{color:var(--cy)}.st .ls button span:last-child{color:inherit}
+.say{display:grid;gap:10px;align-content:start;padding:6px 8px 0}.say b{font-size:19px;line-height:1.3}.say p{font-size:15px;color:#cfd1d8}.say small{font-size:14px;line-height:1.5;color:var(--mute);display:block}
+.nx{display:flex;gap:10px;padding:0 8px;align-self:start}.nx button:first-child{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:5px;min-height:44px;padding:0 14px}.nx button:disabled{opacity:.4;cursor:default}
+.scr{padding:8px 10px 10px}.scr img{display:block;width:100%;height:auto;border-radius:3px;background:var(--bg)}.scr a{display:block}.pc{margin-top:14px;padding:12px 14px 14px}.pc .flt{margin-bottom:8px}.cap{color:#cfd1d8;font-size:15px;margin-bottom:12px}
+.rm{margin-bottom:14px}.rm .ls button{grid-template-columns:1.2em 1fr auto auto;gap:0 14px}.rm .ls button span:last-child{min-width:3.2em;text-align:right}.br{color:var(--cy);letter-spacing:-.02em;white-space:pre}.br i{font-style:normal;color:#3a3f48}
+#gd{display:grid;gap:14px;align-content:start}.wk{list-style:none;display:grid;gap:2px}.wk a{display:grid;grid-template-columns:4.6em 1fr;gap:12px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;padding:7px 0}.wk a:hover{color:var(--cy)}.wk i{font-style:normal;color:var(--mute);font-size:14px}.wk em{font-style:normal;color:var(--am);display:block;font-size:14px}.k{color:var(--mute);font-size:14px}
+#nn .wk a{display:block}
+.T{color:var(--ok)}.P{color:var(--am)}.N{color:var(--mute)}
+figure{margin:0;border:1.5px solid var(--line);border-radius:7px;padding:18px 20px 16px}figure h3{font-size:19px;margin:0 0 16px}figcaption{color:#cfd1d8;font-size:15px;margin-top:16px;max-width:92ch}.dg svg{display:block;width:100%;height:auto}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:60px}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px}pre i{font-style:normal;color:var(--cy)}
+.lk{display:grid;list-style:none}.lk a{display:block;line-height:44px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+.bar{position:fixed;inset:auto 0 0;background:#181b1f;border-top:1px solid var(--line);font-size:14px;z-index:5}.bar .in{display:flex;gap:22px;line-height:44px;white-space:nowrap;overflow:hidden}.bar b{color:var(--cy);margin-right:7px}.bar button{background:none;border:0;color:var(--ink);padding:0;min-height:44px}
+@media(max-width:860px){.top,.rep,.md,.tri,.go{grid-template-columns:minmax(0,1fr)}nav b,.kb{display:none}nav .in{gap:20px}
+.top{gap:18px;margin-bottom:26px}h1{font-size:clamp(40px,12.6vw,72px)}h2{font-size:29px}section{padding-top:72px}
+fieldset{padding-inline:14px}.shell{border:0;padding:0}.shell>legend{padding:0 0 10px;color:var(--mute);font-weight:500;font-size:15px}
+.rep .r{order:-1}.hit{border-color:var(--cy)}.xtra{display:none}.num span{font-size:15px}.wells{grid-template-columns:repeat(8,1fr);gap:4px}#log{height:68px}canvas{height:140px}.ctl{gap:12px}
+.ls button{grid-template-columns:1.1em 5.6em 1fr;padding:0 4px}.dt{grid-template-columns:72px 1fr;gap:16px}.dt img{width:72px}
+.cmd div{grid-template-columns:1fr;gap:0}.cmd dt{font-size:14px}
+.st{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.st .scr{grid-area:auto}.st .ls{padding:4px 8px 8px}.st .ls>legend{margin-left:4px}#sb{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#sb button{display:block;min-height:46px;text-align:center;border-radius:4px}#sb button::before{content:none}#sb button span:last-child{display:none}.say{min-height:190px;padding-inline:2px}.nx{order:-1;padding:0}.st .ls{order:-3}.nx{order:-2}.nx button{flex:1}
+.scr{padding:4px 4px 5px}.scr>legend{margin-left:8px}.pc{padding:8px 4px 5px}.pc .flt,.cap{padding-inline:8px}
+.rm .ls button{grid-template-columns:1.1em 1fr auto;padding-block:7px}.rm .br{grid-area:2/2/3/4;font-size:14px}.rm .ls button span:last-child{grid-area:1/3/2/4}.wk a{grid-template-columns:1fr;gap:0;padding:9px 0}
+.flt{gap:6px}.flt button{padding:0 11px;font-size:15px}
+.pr details{padding:0}.pr summary{grid-template-columns:1fr auto;padding:14px 2px;gap:2px 12px}.pr summary span{font-size:14px;grid-column:1}.pr summary b{font-weight:500;line-height:1.4;grid-column:1}.pr summary::after{content:"+";color:var(--cy);font-size:22px;grid-area:1/2/3/3;align-self:center}.pr [open] summary::after{content:"−"}.pr p{padding:0 2px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="in"><b>ops os</b><a href="#home">1 Home</a><a href="#stories">2 Stories</a><a href="#pieces">3 Pieces</a><a href="#design">4 Design</a><a href="#control">5 Control</a><a href="#promises">6 Promises</a><a href="#roadmap">7 Roadmap</a><a href="#start">8 Start</a></div></nav>
+<main>
+<section id="home"><div class="in">
+<div class="top"><h1>23 alarms.<br>One page.</h1><p class="lead">Ops OS is an ops center for sites that don't have one. Here a compressor stops, and the wells it feeds fail one by one. Ops OS opens one case and rings one person.</p></div>
+<fieldset class="on shell"><legend><em>▲</em> A recorded drill at a gas field</legend>
+<div class="ctl"><button class="key" id="play">Replay</button><input type="range" id="t" min="150" max="285" value="285" aria-label="Time in the drill"><span id="clk"></span></div>
+<div class="rep"><div class="l">
+<fieldset><legend>GLC-B · Compressor</legend><div class="rd"><span id="r1"></span><i>alarm below 300 rpm</i></div><canvas id="c1" role="img" aria-label="Compressor speed falls from about 1,155 rpm to zero at 09:07"></canvas></fieldset>
+<fieldset class="xtra"><legend>GLC · Gas header</legend><div class="rd"><span id="r2"></span><i>alarm below 1,110 psi</i></div><canvas id="c2" role="img" aria-label="Header pressure falls from about 1,185 psi to 1,101 psi over the next hour"></canvas></fieldset></div>
+<div class="r"><fieldset class="hit"><legend>What reaches you</legend><div class="num"><div><b id="n1"></b><span>alarms</span></div><div><b id="n2"></b><span>case</span></div><div><b id="n3"></b><span>page</span></div></div></fieldset>
+<fieldset><legend>24 wells</legend><div class="wells" id="wells"></div></fieldset>
+<fieldset><legend>The case</legend><ul id="log" aria-label="What the case recorded"></ul></fieldset></div></div>
+</fieldset><p class="note">GL-07 has an older fault of its own, so it keeps its own case.</p>
+</div></section>
+<section id="stories"><div class="in"><div class="hd"><h2>A house, an oilfield, an airport. Same software.</h2><p class="lead">Walk one bad evening at each, on real screens. Ops OS runs real homes, but the places and people here are made up. What differs between them is a folder of setup.</p></div>
+<div class="flt" id="sp" role="group" aria-label="Pick a site"></div>
+<div class="st"><fieldset class="on ls"><legend id="sl"></legend><div id="sb"></div></fieldset><div class="say" id="say" aria-live="polite"></div><div class="nx"><button id="bk">← Back</button><button class="key" id="fw">Next →</button></div><fieldset class="scr"><legend id="sc"></legend><div id="si"></div></fieldset></div></div></section>
+<section id="pieces"><div class="in"><div class="hd"><h2>Eight pieces. One question each.</h2><p class="lead">Run one by itself, or all of them together. They talk over open protocols and never share code.</p></div>
+<div class="md"><fieldset class="on ls"><legend>Pieces</legend><div id="ls"></div></fieldset><fieldset><legend id="dn"></legend><div class="dt" id="dt" aria-live="polite"></div></fieldset></div>
+<fieldset class="scr pc"><legend id="pc"></legend><div class="flt" id="ps" role="group" aria-label="Pick a screen"></div><p class="cap" id="pt"></p><div id="pi"></div></fieldset></div></section>
+<section id="design"><div class="in"><div class="hd"><h2>How it fits together.</h2><p class="lead">Each piece keeps its own records and asks the others for theirs. Only one of them can touch equipment.</p></div>
+<div class="stk"><figure><h3>The whole system</h3><div class="dg" data-d="whole"></div><figcaption>Dotted boxes are yours and stay as they are. Conn also asks each piece directly, so a missing one empties only its own part of the screen.</figcaption></figure>
+<figure><h3>One tank, four places that know about it</h3><div class="dg" data-d="tank"></div><figcaption>The alarm rings at 75 and the drawing says 85. Both can be right, so neither replaces the other. A made-up oilfield, read by the real thing.</figcaption></figure>
+<figure><h3>A site, and the hub</h3><div class="dg" data-d="sites"></div><figcaption>With the link down, the site still finds the problem, opens the case and pages someone.</figcaption></figure></div></div></section>
+<section id="control"><div class="in"><div class="hd"><h2>Nothing moves without your say.</h2><p class="lead">Every command is checked against your limits, gets the approvals your policy asks for, and goes into a record that shows any tampering.</p></div>
+<div class="md"><fieldset class="on"><legend>compressor.start</legend><dl class="cmd"><div><dt>state</dt><dd class="T">succeeded</dd></div><div><dt>asked by</dt><dd>jo, the field operator</dd></div><div><dt>why</dt><dd>unit B tripped on high discharge temperature; cooler fans reset</dd></div><div><dt>approved</dt><dd>1 of 1, by the control room, never by whoever asked</dd></div><div><dt>agents</dt><dd>may ask, may never approve</dd></div></dl></fieldset>
+<div class="stk"><fieldset><legend>If the link drops</legend><p>A site keeps finding problems, opening cases and paging people. Only commands wait for the link.</p></fieldset><fieldset><legend>If Ops OS stops</legend><p>You lose help, not safety. Your control and safety systems keep every fast reflex.</p></fieldset></div></div><figure style="margin-top:14px"><h3>The path of every command</h3><div class="dg" data-d="command"></div><figcaption>The last step can’t see the result yet where readings are things of their own, as at the airport.</figcaption></figure></div></section>
+<section id="promises"><div class="in"><div class="hd"><h2>What we promise, and how true it is.</h2><p class="lead">Each one points at what proves it, or at the work that is missing. A new feature has to make one of them truer.</p></div>
+<div class="flt" id="flt" role="group" aria-label="Show"></div><fieldset class="on"><legend>Promises</legend><ul class="pr" id="pr"></ul></fieldset></div></section>
+<section id="roadmap"><div class="in"><div class="hd"><h2>What is done, and what is next.</h2><p class="lead">This comes straight from the work, and refreshes itself every day. <span id="asof"></span></p></div>
+<div class="md rm"><fieldset class="on ls"><legend>Goals</legend><div id="ph"></div></fieldset><fieldset><legend id="gn"></legend><div id="gd" aria-live="polite"></div></fieldset></div>
+<div class="tri" id="nn"></div></div></section>
+<section id="start"><div class="in"><div class="hd"><h2>Try it in a terminal.</h2></div><div class="go"><fieldset class="on"><legend>One piece, no setup</legend><pre><i>$</i> pip install "dispatch-work[all] @ git+https://github.com/areed145/dispatch"
+<i>$</i> dispatch demo</pre><p class="note">A pretend alert opens a case. When it clears, the case closes.</p></fieldset>
+<fieldset><legend>Read more</legend><ul class="lk"><li><a href="https://areed145.github.io/relay/ops-os/">How it all fits together</a></li><li><a href="https://areed145.github.io/relay/ops-os/roadmap/">Every open issue</a></li><li><a href="https://github.com/areed145/relay">The source</a></li><li><a href="https://areed145.github.io/">Everything else by areed145</a></li></ul></fieldset></div></div></section>
+</main>
+<footer><div class="in">The replay, the command and the screens are from simulated sites. No real equipment moved. Ops OS is not a safety system.</div></footer>
+<div class="bar"><div class="in"><button id="b2"><b>r</b>replay</button><span class="kb"><b>1-8</b>go to</span><span class="kb"><b>↑ ↓</b>move in a list</span><a id="b3" href="https://areed145.github.io/relay/ops-os/" style="color:var(--ink);text-decoration:none"><b>d</b>docs</a></div></div>
+<script src="promises.js"></script><script src="diagrams.js"></script><script src="roadmap.js"></script>
+<script>{
+const D={"sp":[1155,1155,1156,1155,1155,1156,1156,1154,1154,1154,1154,1155,1154,1154,1153,1154,1154,1154,1154,1154,1156,1155,1156,1157,1157,1156,1157,1157,1158,1158,1157,1158,1158,1160,1160,1160,1160,1160,1160,1159,1158,1159,1159,1159,1160,1159,1159,1158,1158,1158,1157,1157,1157,1157,1156,1156,1155,1155,1156,1156,1154,1153,1152,1153,1154,1154,1155,1154,1154,1154,1155,1155,1155,1155,1155,1155,1155,1155,1155,1153,1153,1153,1154,1153,1153,1154,1155,1155,1154,1153,1153,1153,1154,1153,1153,1153,1154,1154,1154,1155,1154,1153,1153,1153,1152,1153,1154,1154,1155,1156,1157,1157,1157,1158,1159,1158,1159,1158,1159,1158,1157,1157,1157,1157,1157,1156,1156,1154,1155,1155,1155,1156,1157,1157,1157,1157,1157,1158,1157,1158,1157,1156,1156,1156,1156,1156,1156,1155,1154,1155,1156,1155,1156,1156,1156,1156,1157,1157,1157,1157,1157,1158,1158,1157,1156,1157,1157,1157,1158,1158,1158,1158,1158,1158,1158,1158,1158,1158,1158,1158,1157,1157,1157,1158,1158,1159,1159,1159,1158,1158,1159,1158,1158,947,775,634,519,425,348,285,233,191,156,128,105,86,70,58,47,39,32,26,21,17,14,12,10,8,6,5,4,4,3,2,2,2,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hp":[11797,11785,11790,11796,11794,11800,11798,11790,11792,11804,11810,11824,11827,11826,11815,11818,11819,11814,11819,11826,11830,11831,11834,11827,11825,11825,11824,11828,11829,11828,11826,11820,11817,11825,11827,11828,11822,11823,11822,11816,11826,11816,11817,11820,11826,11837,11836,11838,11841,11840,11835,11836,11835,11840,11850,11852,11845,11836,11838,11829,11826,11825,11820,11818,11819,11816,11815,11816,11817,11827,11820,11812,11817,11818,11820,11818,11815,11817,11815,11826,11822,11820,11818,11823,11825,11813,11803,11792,11786,11785,11782,11781,11784,11790,11794,11797,11810,11804,11798,11798,11796,11796,11798,11797,11802,11802,11800,11794,11793,11785,11784,11790,11782,11776,11777,11783,11789,11796,11800,11806,11802,11804,11804,11802,11808,11806,11804,11795,11788,11788,11784,11787,11794,11790,11795,11793,11787,11788,11792,11794,11796,11794,11796,11807,11807,11812,11819,11818,11825,11830,11829,11831,11824,11827,11824,11822,11826,11824,11812,11810,11827,11821,11818,11829,11834,11834,11828,11826,11827,11834,11830,11828,11829,11824,11830,11825,11835,11835,11836,11843,11839,11841,11843,11846,11856,11867,11871,11873,11875,11871,11872,11868,11874,11872,11863,11846,11825,11807,11790,11764,11740,11721,11696,11665,11643,11617,11595,11571,11547,11521,11500,11480,11460,11443,11425,11404,11381,11366,11353,11333,11312,11301,11283,11277,11268,11259,11244,11237,11222,11202,11187,11177,11175,11168,11166,11150,11134,11123,11109,11103,11092,11084,11078,11073,11076,11076,11070,11072,11062,11066,11060,11059,11044,11049,11040,11034,11040,11036,11033,11036,11024,11017,11008,11008,11002,10995,10990,10991,10980,10985,10976,10972,10979,10982,10984,10989,10984,10984,10977,10989,10988,10999,10997,11002,11006,11006],"al":{"gl-09":233,"gl-08":233,"gl-18":250,"glc-b":199,"gl-17":233,"gl-12":239,"gl-20":226,"gl-01":233,"gl-15":232,"gl-04":238,"gl-05":237,"gl-24":236,"gl-14":239,"gl-02":230,"gl-03":236,"gl-10":241,"gl-07":3,"gl-19":234,"gl-16":245,"gl-21":238,"gl-11":240,"gl-23":238,"gl-22":239,"glc":240}};
+const $=i=>document.getElementById(i),C={cy:'#36e8ff',red:'#ff8079',am:'#fbbf24',mute:'#a2a5af'};
+const hm=m=>{m+=348;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const trip=Object.entries(D.al).filter(a=>a[0]!='gl-07').sort((a,b)=>a[1]-b[1]);
+const up=s=>s.toUpperCase(),A=150,Z=285;
+const plot=(id,v,lo,hi,lim,ticks,T)=>{const c=$(id),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);const L=58,B=24,g=5,W=w-L-4,H=h-B-4,Y=q=>4+H-(q-lo)/(hi-lo)*H,q=n=>Math.round(n/g)*g;
+x.font='13px "JetBrains Mono",monospace';x.fillStyle=C.mute;x.textAlign='right';ticks.forEach(t=>x.fillText(t.toLocaleString('en-US'),L-10,Y(t)+4));x.textAlign='center';for(let m=192;m<Z-9;m+=30)x.fillText(hm(m),L+(m-A)/(Z-A)*W,h-5);
+x.fillStyle=C.am;for(let i=0;i<W;i+=15)x.fillRect(L+i,q(Y(lim)),3,3);
+let py=null;for(let i=0;i<=W;i+=g){const m=A+i/W*(Z-A);if(m>T)break;const val=v[Math.round(m)],y=q(Y(val));x.fillStyle=val<lim?C.red:C.cy;const a=py??y;for(let k=Math.min(a,y);k<=Math.max(a,y);k+=g)x.fillRect(L+i,k,3,3);py=y}};
+const hp=D.hp.map(v=>v/10);
+$('wells').innerHTML=Array.from({length:24},(_,i)=>{const n='gl-'+String(i+1).padStart(2,'0');return`<i id="${n}">${n.slice(3)}</i>`}).join('');$('gl-07').className='own';
+const ev=[[D.al['glc-b'],'GLC-B tripped. Case opened'],[D.al['glc-b'],'The operator is paged'],...trip.slice(1).map(a=>[a[1],(a[0]=='glc'?'Header low':up(a[0])+' low')+', joins the case'])];
+const show=T=>{plot('c1',D.sp,0,1250,300,[0,500,1000],T);plot('c2',hp,1085,1195,1110,[1100,1140,1180],T);
+const s=D.sp[T],h=hp[T],on=trip.filter(a=>a[1]<=T);
+$('r1').className=s<300?'h':'';$('r1').innerHTML=`speed <b>${s.toLocaleString('en-US')} rpm</b>`;$('r2').className=h<1110?'h':'';$('r2').innerHTML=`pressure <b>${h.toLocaleString('en-US',{minimumFractionDigits:1})} psi</b>`;
+$('n1').textContent=on.length;$('n2').textContent=$('n3').textContent=on.length?1:0;
+trip.forEach(([n,m])=>{if(/^gl-/.test(n))$(n).className=m<=T?'k':''});
+$('log').innerHTML=ev.filter(e=>e[0]<=T).slice(-6).map(e=>`<li><b>${hm(e[0])}</b>${e[1]}</li>`).join('')||'<li>Nothing yet. All is normal.</li>';$('clk').textContent=hm(T);$('t').value=T};
+let run=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stop=()=>{cancelAnimationFrame(run);run=0;$('play').textContent='Replay'};
+const play=()=>{if(run)return stop();const t0=performance.now();let last=-1;$('play').textContent='Pause';const f=n=>{const T=Math.min(Z,Math.round(180+(n-t0)/95));if(T!=last)show(last=T);if(T<Z)run=requestAnimationFrame(f);else stop()};run=requestAnimationFrame(f)};
+$('play').onclick=play;const again=()=>{$('home').scrollIntoView();if(run)stop();play()};$('b2').onclick=again;$('t').oninput=e=>{stop();show(+e.target.value)};
+const ro=new ResizeObserver(()=>show(+$('t').value));ro.observe($('c1'));document.fonts?.ready.then(()=>{show(Z);if(!calm)setTimeout(play,900)});
+const pic=(n,alt)=>`<a href="screens/${n}.webp" target="_blank" rel="noopener" aria-label="Open this screen full size"><picture><source media="(max-width:860px)" srcset="screens/${n}-phone.webp" width="900" height="1563"><img src="screens/${n}.webp" width="1824" height="1043" alt="${alt}" loading="lazy" decoding="async"></picture></a>`;
+const gh=i=>{const[r,n]=i.split('#');return`https://github.com/areed145/${r}/issues/${n}`},slim=matchMedia('(max-width:860px)'),figs=()=>document.querySelectorAll('.dg').forEach(g=>g.innerHTML=drawDiagram(g.dataset.d,slim.matches));figs();slim.addEventListener('change',figs);
+const P=[['Lattice','what things are','What exists, and which records mean the same thing: this tank, its reading, its symbol on a drawing and its name in a procedure.','What things do over time, and the documents themselves.','○ Planned: a copy of the key facts on each thing, with their source and date.','relay#596'],['Relay','messages','Getting a message from whoever said it to whoever cares, even after a link drops.','What the message means.'],['Sigint','behavior',"Anything that changes by the minute: what's normal, what changed, why, and what comes next.",'Who does anything about it.'],['Dispatch','work','Who does what about it, and by when.','How things behave.'],['Helm','control','Changing equipment safely, with approvals, limits and a record of every command.','Deciding to change it.'],['Seer','reasoning','Reading across the others: answers, likely causes for each case, and lessons.','Any decision. It suggests, and a person decides.','○ Being built: decline curves, pump curves and remaining life, as tested code. Planned: it drafts lessons, and a person approves them.','relay#514'],['Dossier','documents','What drawings, procedures and other systems’ tables say, and the exact place they say it.','Whether it is true, and what to do about it.','◐ New. It has read made-up documents so far, and isn’t installed at a real site.','relay#506'],['Conn','one screen','Showing all of it on one screen, on a phone or in a terminal.','Any data of its own.']];
+const W=["Knew that the header feeds the wells, so 22 alarms had a known cause.", "Carried every reading and alarm, in order.", "Saw the speed fall and named the trip as the cause of the rest.", "Opened one case, and paged the operator on call.", "Checked the restart, and had the control room approve it.", "Recalled the lesson about earlier trips, for the trip and not for GL-07.", "Nothing. It is newer than this drill.", "Showed the case on a phone, with what to do first."];let cur=3;$('ls').innerHTML=P.map((p,i)=>`<button id="q${i}"><span>${p[0]}</span><span>${p[1]}</span></button>`).join('');
+const SC={lattice:[['lattice-2','A map of the field','Drawn from the records. Every well, compressor and reading, and what feeds what.'],['lattice-3','What kinds of things there are','Each site describes its own kinds. Wells here, runways at the airport, rooms at home.']],
+relay:[['relay-1','Every message, live','Alarms, cases, commands and answers in one stream. Press c to follow one story through it.'],['relay-2','Who has read what','Who is up to date, who is behind, and what was sent again.']],
+sigint:[['sigint-1','What left its range','Each alert with its chart. Mark it real, false or expected, and it learns from that.'],['sigint-2','What is being watched','Every asset, its monitors, and whether its data still arrives.']],
+dispatch:[['dispatch-2','How each kind of case is worked','Who does each step, how long they have, and who hears next if they run out of time.'],['dispatch-3','Who is on call','Who has it now, until when, and who is next.']],
+helm:[['helm-1','A command waiting for a yes','Who asked, why, for which case, and how long the request stays open.'],['helm-2','The rules','Who may approve, how often it may run. What no rule covers is refused.']],
+seer:[['seer-1','A lesson, kept','Written once by a person. It comes back when it bears on a new case.']],
+dossier:[['dossier-1','Where the drawing says it','The alarm and trip of the tank, boxed on the page they came from. Green tags are things Lattice knows.'],['dossier-2','What is meant?','When a name could be two things, a person picks once, and it holds for the next version.']],
+conn:[['conn-1','What needs you','One screen across the pieces, for one site at a time or all of them.'],['conn-2','A trip, and the 24 alarms it set off','One row. Unfold it to see the rest.']]};
+const shot=(n,j)=>{const l=SC[n],x=l[j];$('pc').textContent=n+' console';$('ps').innerHTML=l.map((y,i)=>`<button id="h${i}" aria-pressed="${i==j}">${y[1]}</button>`).join('');l.forEach((_,i)=>$('h'+i).onclick=()=>{shot(n,i);$('h'+i).focus()});$('pt').textContent=x[2];$('pi').innerHTML=pic(x[0],x[1]+'. '+x[2])};
+const sel=i=>{cur=(i+P.length)%P.length;const p=P[cur],n=p[0].toLowerCase();P.forEach((_,j)=>$('q'+j).setAttribute('aria-pressed',j==cur));$('dn').textContent=p[0];$('dt').innerHTML=`<img src="${n}.webp" alt=""><dl><div><dt>owns</dt><dd>${p[2]}</dd></div><div><dt>leaves to others</dt><dd>${p[3]}</dd></div><div><dt>in the drill above</dt><dd>${W[cur]}</dd></div>${p[4]?`<div><dt>how far along</dt><dd>${p[4]} <a href="${gh(p[5])}">See the work</a></dd></div>`:''}${n=='dossier'?'':`<div><dd><a href="https://areed145.github.io/${n}/">${p[0]} docs</a></dd></div>`}</dl>`;shot(n,0)};
+P.forEach((_,i)=>$('q'+i).onclick=()=>sel(i));sel(3);
+$('ls').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();sel(cur+d);$('q'+cur).focus()}};
+const B=['Meet it','Look','Ask','Weigh','Approve','Prove it'];
+const AI=['P','◐ Works today from written lessons. Answers from an AI model are built, and not tried yet.'],COST=['N','○ Planned: what each choice would cost, side by side.','relay#525'],LOG=w=>['N',`The test site only writes the command down. No real ${w} changed.`],BACK=['N','○ Planned: a case that stays open until things are really back.','relay#578'];
+const ST=[['Oilfield','field',[
+['One case, not 25 alarms.','A compressor trips and 24 more alarms follow. Sam, in the control room, sees one case, what it is losing, and what to do first.'],
+['See what moved first.','The speed fell, then the gas header, then the wells. The screen lays them out in order.'],
+['Has this happened before?','Sam asks in plain words. Seer finds the lesson from an earlier trip, and says which one it passed over.',AI],
+['Decide, and say why.','Restart unit B. The choice and the reason stay on the case for the next shift.',COST],
+['Jo asks. Sam approves.','The operator asks for the restart. Helm checks it against the limits, then waits for a yes from someone else.'],
+['Every step has a name on it.','Asked, approved, run. Each row seals the one before it, so a later change shows.',LOG('compressor'),BACK]]],
+['Airport','airport',[
+['A landing aid drifts.','The glide slope for runway 28R is out of tolerance, so aircraft could get a false path. Kai, in tech ops, has the case. Lightning is another case, with someone else.'],
+['A slow walk, not a jump.','The signal sat near zero for hours, then climbed past its limit at 18:12. Nothing else moved with it.'],
+['Has 28R done this before?','It has. Seer finds the lesson: the fault has been transmitter 1.',AI],
+['Pick one, or use your own words.','The airport wrote these answers ahead of time. Kai picks the transmitter, and says why.',COST],
+['Kai asks. Max approves.','Moving to the standby transmitter needs the duty manager. Whoever asks can never be the one who says yes.'],
+['Every step has a name on it.','Asked, approved, run. The same record as at the oilfield, with this airport’s people in it.',LOG('transmitter'),BACK]]],
+['Home','home',[
+['The kitchen is getting cold.','It is 57.8 °F and falling. The case says what to check, why it matters, and how long there is.'],
+['It began two hours earlier.','The drop started at 17:50 and the alarm at 19:54. The chart marks both.'],
+['Why, if the power is on?','Seer finds the lesson: when this happened before, the furnace had locked out.',AI],
+['Drive out, or stay and watch?','The choices were agreed on a calm day. Robin stays home, and says why.',COST],
+['Robin asks. Casey approves.','Set the thermostat to 70. The house allows 50 to 75, and nothing outside that.'],
+['Every step has a name on it.','Asked, approved, run. A house keeps the same record as an oilfield.',LOG('thermostat'),BACK]]]];
+let sk=0,sj=0;$('sp').innerHTML=ST.map((x,i)=>`<button id="v${i}">${x[0]}</button>`).join('');$('sb').innerHTML=B.map((b,j)=>`<button id="b_${j}" aria-label="${b}"><span>${j+1}</span><span>${b}</span></button>`).join('');
+const step=(k,j)=>{sk=k;sj=j;const x=ST[k],t=x[2][j];ST.forEach((_,i)=>$('v'+i).setAttribute('aria-pressed',i==k));B.forEach((_,i)=>$('b_'+i).setAttribute('aria-pressed',i==j));$('sl').textContent=x[0]+' · '+B[j];
+$('say').innerHTML=`<b>${t[0]}</b><p>${t[1]}</p>`+t.slice(2).map(n=>`<small class="${n[0]}">${n[1]}${n[2]?` <a href="${gh(n[2])}">See the work</a>`:''}</small>`).join('');
+$('sc').textContent=j==5?'Helm, the record':'Conn, on a computer or a phone';$('si').innerHTML=pic(x[1]+'-'+(j+1),`${x[0]}: ${t[0]} ${t[1]}`);
+$('bk').disabled=!k&&!j;$('fw').textContent=j<5?'Next →':k<2?ST[k+1][0]+' →':'Start over';const q=j<5&&x[1]+'-'+(j+2);if(q&&seen)new Image().src=`screens/${q}${innerWidth<=860?'-phone':''}.webp`};
+let seen=0;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){seen=1;o.disconnect();step(sk,sj)}}).observe($('stories'));
+ST.forEach((_,i)=>$('v'+i).onclick=()=>step(i,0));B.forEach((_,j)=>$('b_'+j).onclick=()=>step(sk,j));
+$('fw').onclick=()=>sj<5?step(sk,sj+1):step((sk+1)%3,0);$('bk').onclick=()=>sj?step(sk,sj-1):sk&&step(sk-1,5);step(0,0);
+const arrows=(id,go)=>$(id).onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();go(d)}};arrows('sb',d=>{step(sk,(sj+d+6)%6);$('b_'+sj).focus()});
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;'),R=ROADMAP,due=Object.fromEntries(PROMISES.filter(p=>p.issue).map(p=>[p.issue,p.promise]));
+const work=(l,kind)=>`<ul class="wk">${l.map(i=>`<li><a href="${gh(i.id)}">${kind?`<i>${i.kind}</i>`:''}<span>${esc(i.title)}${due[i.id]?'<em>◆ A promise waits for this</em>':''}</span></a></li>`).join('')}</ul>`;
+$('asof').textContent='Last read '+new Date(R.as_of+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
+const bar=p=>{const n=Math.round(p.closed/p.total*14);return'█'.repeat(n)+'<i>'+'█'.repeat(14-n)+'</i>'};let gi=0;
+$('ph').innerHTML=R.phases.map((p,i)=>`<button id="g${i}"><span>${esc(p.name)}</span><span class="br" aria-hidden="true">${bar(p)}</span><span>${p.closed}/${p.total}</span></button>`).join('');
+const goal=i=>{const n=R.phases.length;gi=(i+n)%n;const p=R.phases[gi];R.phases.forEach((_,j)=>$('g'+j).setAttribute('aria-pressed',j==gi));$('gn').textContent=p.name;$('gd').innerHTML=`<div><div class="k">done when</div><p>${esc(p.done_when)}</p></div><div>${p.url?`<div class="k">still open</div>${work(p.open.slice(0,6),1)}`:'<p class="k">This work is inside real homes, so it is counted here and not listed.</p>'}${p.url&&p.total-p.closed>Math.min(6,p.open.length)?`<a href="${p.url}">All ${p.total-p.closed} open</a>`:''}</div>`};
+R.phases.forEach((_,i)=>$('g'+i).onclick=()=>goal(i));goal(Math.max(0,R.phases.findIndex(p=>/^Three projects/.test(p.name))));arrows('ph',d=>{goal(gi+d);$('g'+gi).focus()});
+$('nn').innerHTML=[['Shipped lately',`${R.shipped_count} features in the last 30 days`,R.shipped],['Now','What gets worked on first',R.now],['Next',`${R.next_count} in line, and ${R.later_count} after them`,R.next]].map(c=>`<fieldset><legend>${c[0]}</legend><p class="k">${c[1]}</p>${work(c[2].slice(0,6))}</fieldset>`).join('');
+const N={true:['T','● True'],partly:['P','◐ Partly'],planned:['N','○ Planned']},wide=matchMedia('(min-width:861px)');
+const list=k=>{$('pr').innerHTML=PROMISES.filter(p=>!k||p.state==k).map(p=>{const i=p.issue?.split('#');return`<li><details ${wide.matches?'open':''}><summary><span class="${N[p.state][0]}">${N[p.state][1]}</span><b>${p.promise}</b></summary><p>${p.proof}${i?` <a href="https://github.com/areed145/${i[0]}/issues/${i[1]}">See the work</a>`:''}</p></details></li>`}).join('');K.forEach(j=>$('f'+j).setAttribute('aria-pressed',j==k))},K=['',...Object.keys(N)];
+$('flt').innerHTML=K.map(k=>`<button id="f${k}">${k?N[k][1]:'All'} ${PROMISES.filter(p=>!k||p.state==k).length}</button>`).join('');K.forEach(k=>$('f'+k).onclick=()=>list(k));list('');wide.addEventListener('change',()=>list(K.find(k=>$('f'+k).getAttribute('aria-pressed')=='true')));
+const S=['home','stories','pieces','design','control','promises','roadmap','start'],nav=[...document.querySelectorAll('nav a')];
+let was=0;const mark=()=>{let k=0;S.forEach((s,i)=>{if($(s).getBoundingClientRect().top<innerHeight*.4)k=i});if(innerHeight+scrollY>document.documentElement.scrollHeight-40)k=7;nav.forEach((a,i)=>i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(k!=was){was=k;const b=nav[k].parentNode;b.scrollTo({left:nav[k].offsetLeft-b.clientWidth/2+nav[k].offsetWidth/2,behavior:calm?'auto':'smooth'})}};addEventListener('scroll',mark,{passive:true});mark();
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.type=='range')return;if(S[e.key-1])$(S[e.key-1]).scrollIntoView();else if(e.key=='r')again();else if(e.key=='d')$('b3').click()});
+}</script></body></html>
