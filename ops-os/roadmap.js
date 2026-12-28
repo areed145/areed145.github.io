@@ -3,51 +3,76 @@ const ROADMAP = {
  "as_of": "2026-12-28",
  "shipped": [
   {
-   "id": "lattice#99",
-   "title": "Console screens to keep things and relations up to date, one or many at a time",
+   "id": "lattice#153",
+   "title": "Say which things words written elsewhere could mean",
    "kind": "feature"
   },
   {
-   "id": "relay#456",
-   "title": "Conn shows one project at a time, and all of them when asked",
+   "id": "relay#595",
+   "title": "A satellite photo under the synthetic sites' map",
    "kind": "feature"
   },
   {
-   "id": "lattice#145",
-   "title": "Console: a grid of what connects to what on the Ontology tab",
+   "id": "conn#251",
+   "title": "A map with the live trouble and work on it",
    "kind": "feature"
   },
   {
-   "id": "relay#458",
-   "title": "A drill with a house, an oilfield and an airport on one set of components",
+   "id": "relay#585",
+   "title": "Real coordinates for the synthetic sites, with example GeoJSON and shapefiles",
    "kind": "feature"
   },
   {
-   "id": "relay#81",
-   "title": "Helm action catalog per interface",
+   "id": "lattice#152",
+   "title": "Places as latitudes and longitudes, with GeoJSON shapes",
    "kind": "feature"
   },
   {
-   "id": "relay#460",
-   "title": "A simulation kit: a site that runs for weeks and has an upset once a week",
+   "id": "relay#583",
+   "title": "Places for the synthetic oilfield and airport, so they can be drawn on a map",
    "kind": "feature"
   },
   {
-   "id": "relay#77",
-   "title": "Functional locations and equipment",
+   "id": "lattice#150",
+   "title": "Let things have a place on a map",
    "kind": "feature"
   }
  ],
- "shipped_count": 122,
+ "shipped_count": 129,
  "now": [
+  {
+   "id": "relay#596",
+   "title": "Copy the key facts that documents say about a thing into Lattice",
+   "kind": "feature"
+  },
   {
    "id": "relay#35",
    "title": "Shared sign-in across the pieces",
    "kind": "feature"
   },
   {
+   "id": "relay#508",
+   "title": "Load records from other systems on a schedule, and hold a bad load",
+   "kind": "feature"
+  },
+  {
    "id": "relay#562",
    "title": "Install the project picker at home",
+   "kind": "feature"
+  },
+  {
+   "id": "relay#586",
+   "title": "Load GeoJSON and shapefiles through Dossier",
+   "kind": "feature"
+  },
+  {
+   "id": "relay#587",
+   "title": "Read drawings, procedures and other systems' tables into facts: Dossier's first version",
+   "kind": "feature"
+  },
+  {
+   "id": "relay#589",
+   "title": "Show what the documents say about a case's things",
    "kind": "feature"
   }
  ],
@@ -68,6 +93,11 @@ const ROADMAP = {
    "kind": "feature"
   },
   {
+   "id": "relay#591",
+   "title": "Compare the limits in a document with Sigint's",
+   "kind": "feature"
+  },
+  {
    "id": "relay#8",
    "title": "Run Relay at both houses",
    "kind": "feature"
@@ -81,16 +111,11 @@ const ROADMAP = {
    "id": "relay#19",
    "title": "Home Assistant adapter at home",
    "kind": "feature"
-  },
-  {
-   "id": "relay#53",
-   "title": "Playbooks: decisions made ahead of time",
-   "kind": "feature"
   }
  ],
- "next_count": 37,
+ "next_count": 39,
  "later_count": 110,
- "bugs": 70,
+ "bugs": 68,
  "phases": [
   {
    "name": "Lattice and Sigint on Relay",
@@ -143,8 +168,8 @@ const ROADMAP = {
   {
    "name": "Three projects, one Ops OS",
    "done_when": "A house, an oilfield and an airport run on one set of components for four weeks, a synthetic upset at each work site every week, with none of it reaching a house, its phones or its measures, and each upset's findings filed.",
-   "closed": 27,
-   "total": 38,
+   "closed": 29,
+   "total": 41,
    "open": [
     {
      "id": "relay#562",
@@ -177,13 +202,13 @@ const ROADMAP = {
      "kind": "feature"
     },
     {
-     "id": "relay#454",
-     "title": "Two projects can't use the same name for a role, a rule or a process",
-     "kind": "gap"
+     "id": "relay#597",
+     "title": "Fake ADS-B and radar feeds at the synthetic airport",
+     "kind": "feature"
     },
     {
-     "id": "relay#457",
-     "title": "Measures and lessons are counted over every project together",
+     "id": "relay#454",
+     "title": "Two projects can't use the same name for a role, a rule or a process",
      "kind": "gap"
     }
    ],
@@ -429,6 +454,11 @@ const ROADMAP = {
    "total": 16,
    "open": [
     {
+     "id": "relay#82",
+     "title": "Documents linked to entities",
+     "kind": "feature"
+    },
+    {
      "id": "relay#31",
      "title": "Run Seer at home",
      "kind": "feature"
@@ -462,11 +492,6 @@ const ROADMAP = {
      "id": "relay#58",
      "title": "Answers that show evidence, confidence and the rule used",
      "kind": "feature"
-    },
-    {
-     "id": "relay#67",
-     "title": "Seer starts investigating when a case opens",
-     "kind": "feature"
     }
    ],
    "url": "https://github.com/areed145/relay/milestone/6"
@@ -475,16 +500,11 @@ const ROADMAP = {
    "name": "Ops OS replaces Fuzer",
    "done_when": "Every kind of work Fuzer closes on its three made-up facilities closes on Ops OS, every row of the Replacing Fuzer page is done or dropped by a decision, and Fuzer's repository is archived.",
    "closed": 0,
-   "total": 31,
+   "total": 39,
    "open": [
     {
-     "id": "relay#519",
-     "title": "One plan of the work ahead, on the cases themselves",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#523",
-     "title": "Do a field job on a phone with no signal",
+     "id": "relay#596",
+     "title": "Copy the key facts that documents say about a thing into Lattice",
      "kind": "feature"
     },
     {
@@ -493,28 +513,33 @@ const ROADMAP = {
      "kind": "feature"
     },
     {
-     "id": "relay#512",
-     "title": "An oil and gas pack, outside the pieces",
+     "id": "relay#586",
+     "title": "Load GeoJSON and shapefiles through Dossier",
      "kind": "feature"
     },
     {
-     "id": "relay#513",
-     "title": "Give the synthetic oilfield the records Fuzer's made-up facilities have",
+     "id": "relay#587",
+     "title": "Read drawings, procedures and other systems' tables into facts: Dossier's first version",
      "kind": "feature"
     },
     {
-     "id": "relay#531",
-     "title": "Maps, networks and drawings with live work on them",
+     "id": "relay#589",
+     "title": "Show what the documents say about a case's things",
      "kind": "feature"
     },
     {
      "id": "relay#507",
-     "title": "Decide the homes for records and documents, planning, engineering and skills",
+     "title": "Decide the homes for planning, engineering and skills",
      "kind": "gap"
     },
     {
-     "id": "relay#525",
-     "title": "Compare the options on a case, and replan when something breaks",
+     "id": "relay#519",
+     "title": "One plan of the work ahead, on the cases themselves",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#523",
+     "title": "Do a field job on a phone with no signal",
      "kind": "feature"
     }
    ],
