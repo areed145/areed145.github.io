@@ -1,48 +1,53 @@
 // Written each day from the GitHub issues by scripts/roadmap.py. To change it, change an issue.
 const ROADMAP = {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "shipped": [
   {
-   "id": "lattice#153",
-   "title": "Say which things words written elsewhere could mean",
+   "id": "relay#265",
+   "title": "Before Helm can be reached from outside the house",
    "kind": "feature"
   },
   {
-   "id": "relay#595",
-   "title": "A satellite photo under the synthetic sites' map",
+   "id": "relay#681",
+   "title": "The offshore field's alarms, processes, crew and weekly upsets",
    "kind": "feature"
   },
   {
-   "id": "conn#251",
-   "title": "A map with the live trouble and work on it",
+   "id": "seer#88",
+   "title": "Leave people's names and home addresses out of what goes to a model",
    "kind": "feature"
   },
   {
-   "id": "relay#585",
-   "title": "Real coordinates for the synthetic sites, with example GeoJSON and shapefiles",
+   "id": "relay#671",
+   "title": "An option that goes against a safety rule never looks best",
    "kind": "feature"
   },
   {
-   "id": "lattice#152",
-   "title": "Places as latitudes and longitudes, with GeoJSON shapes",
+   "id": "relay#680",
+   "title": "The offshore field's world, register and map",
    "kind": "feature"
   },
   {
-   "id": "relay#583",
-   "title": "Places for the synthetic oilfield and airport, so they can be drawn on a map",
+   "id": "relay#638",
+   "title": "Methods for an airport: when flights recover, and whether the deicing fluid lasts",
    "kind": "feature"
   },
   {
-   "id": "lattice#150",
-   "title": "Let things have a place on a map",
+   "id": "dispatch#173",
+   "title": "A caller that reads one project's cases and nothing else",
    "kind": "feature"
   }
  ],
- "shipped_count": 129,
+ "shipped_count": 159,
  "now": [
   {
-   "id": "relay#596",
-   "title": "Copy the key facts that documents say about a thing into Lattice",
+   "id": "relay#514",
+   "title": "A register of calculations, each with its standard and its limits",
+   "kind": "feature"
+  },
+  {
+   "id": "relay#28",
+   "title": "Propose lessons from closed cases",
    "kind": "feature"
   },
   {
@@ -56,23 +61,18 @@ const ROADMAP = {
    "kind": "feature"
   },
   {
-   "id": "relay#562",
-   "title": "Install the project picker at home",
-   "kind": "feature"
-  },
-  {
-   "id": "relay#586",
-   "title": "Load GeoJSON and shapefiles through Dossier",
-   "kind": "feature"
-  },
-  {
-   "id": "relay#587",
-   "title": "Read drawings, procedures and other systems' tables into facts: Dossier's first version",
-   "kind": "feature"
-  },
-  {
    "id": "relay#589",
    "title": "Show what the documents say about a case's things",
+   "kind": "feature"
+  },
+  {
+   "id": "relay#599",
+   "title": "Keep what is known about a thing, drafted by Seer and approved by a person",
+   "kind": "feature"
+  },
+  {
+   "id": "relay#637",
+   "title": "Methods for a home: freezing pipes, heating against the weather, watering",
    "kind": "feature"
   }
  ],
@@ -93,11 +93,6 @@ const ROADMAP = {
    "kind": "feature"
   },
   {
-   "id": "relay#591",
-   "title": "Compare the limits in a document with Sigint's",
-   "kind": "feature"
-  },
-  {
    "id": "relay#8",
    "title": "Run Relay at both houses",
    "kind": "feature"
@@ -111,11 +106,16 @@ const ROADMAP = {
    "id": "relay#19",
    "title": "Home Assistant adapter at home",
    "kind": "feature"
+  },
+  {
+   "id": "relay#53",
+   "title": "Playbooks: decisions made ahead of time",
+   "kind": "feature"
   }
  ],
- "next_count": 39,
- "later_count": 110,
- "bugs": 68,
+ "next_count": 52,
+ "later_count": 120,
+ "bugs": 77,
  "phases": [
   {
    "name": "Lattice and Sigint on Relay",
@@ -166,15 +166,44 @@ const ROADMAP = {
    "url": "https://github.com/areed145/relay/milestone/10"
   },
   {
-   "name": "Three projects, one Ops OS",
-   "done_when": "A house, an oilfield and an airport run on one set of components for four weeks, a synthetic upset at each work site every week, with none of it reaching a house, its phones or its measures, and each upset's findings filed.",
-   "closed": 29,
-   "total": 41,
+   "name": "Conn",
+   "done_when": "The person on shift handles an alert, its case and a command from Conn at home.",
+   "closed": 10,
+   "total": 14,
    "open": [
     {
-     "id": "relay#562",
-     "title": "Install the project picker at home",
+     "id": "relay#32",
+     "title": "Entities in Conn",
      "kind": "feature"
+    },
+    {
+     "id": "relay#60",
+     "title": "Screens for the abnormal (ISA-101)",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#360",
+     "title": "Say when a list of cases is cut short",
+     "kind": "gap"
+    },
+    {
+     "id": "relay#705",
+     "title": "What Sigint expects belongs in the next 12 hours too",
+     "kind": "gap"
+    }
+   ],
+   "url": "https://github.com/areed145/relay/milestone/7"
+  },
+  {
+   "name": "Three projects, one Ops OS",
+   "done_when": "A house, an oilfield and an airport run on one set of components for four weeks, a synthetic upset at each work site every week, with none of it reaching a house, its phones or its measures, and each upset's findings filed.",
+   "closed": 39,
+   "total": 59,
+   "open": [
+    {
+     "id": "relay#699",
+     "title": "Beginning a site anew needs more memory than the simulators' machine has",
+     "kind": "bug"
     },
     {
      "id": "relay#463",
@@ -202,69 +231,76 @@ const ROADMAP = {
      "kind": "feature"
     },
     {
-     "id": "relay#597",
-     "title": "Fake ADS-B and radar feeds at the synthetic airport",
+     "id": "relay#632",
+     "title": "A synthetic offshore field in Matagorda Bay",
      "kind": "feature"
     },
     {
-     "id": "relay#454",
-     "title": "Two projects can't use the same name for a role, a rule or a process",
-     "kind": "gap"
+     "id": "relay#695",
+     "title": "Run the offshore field beside the homes",
+     "kind": "feature"
     }
    ],
    "url": "https://github.com/areed145/relay/milestone/11"
   },
   {
-   "name": "Conn",
-   "done_when": "The person on shift handles an alert, its case and a command from Conn at home.",
-   "closed": 9,
-   "total": 13,
+   "name": "Dispatch",
+   "done_when": "A Sigint alert opens a triage case at home, and the case closes when the alert clears.",
+   "closed": 17,
+   "total": 28,
    "open": [
     {
-     "id": "relay#32",
-     "title": "Entities in Conn",
+     "id": "relay#53",
+     "title": "Playbooks: decisions made ahead of time",
      "kind": "feature"
     },
     {
-     "id": "relay#60",
-     "title": "Screens for the abnormal (ISA-101)",
+     "id": "relay#657",
+     "title": "Shelve or put off an alarm that no alarm record covers",
+     "kind": "gap"
+    },
+    {
+     "id": "relay#85",
+     "title": "Case lifecycle: statuses, timestamps and the post-incident flow",
      "kind": "feature"
     },
     {
-     "id": "relay#360",
-     "title": "Say when a list of cases is cut short",
-     "kind": "gap"
+     "id": "relay#16",
+     "title": "BPMN process type",
+     "kind": "feature"
     },
     {
-     "id": "relay#581",
-     "title": "What is coming in the next 12 hours",
-     "kind": "gap"
+     "id": "relay#55",
+     "title": "Incident roles and severity",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#73",
+     "title": "Decision tables (DMN) for playbooks",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#86",
+     "title": "Status updates to the people affected",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#90",
+     "title": "One task status vocabulary and capability catalogs",
+     "kind": "feature"
     }
    ],
-   "url": "https://github.com/areed145/relay/milestone/7"
-  },
-  {
-   "name": "Home on Ops OS",
-   "done_when": "A simulated day on a copy of the home's setup, then three real days in a row at home, with every alarm reaching a page and a closed case.",
-   "closed": 11,
-   "total": 21,
-   "open": [],
-   "url": null
+   "url": "https://github.com/areed145/relay/milestone/3"
   },
   {
    "name": "Helm",
    "done_when": "A light and a lock at home change through Helm, the lock only after an approval.",
-   "closed": 9,
+   "closed": 10,
    "total": 18,
    "open": [
     {
      "id": "relay#19",
      "title": "Home Assistant adapter at home",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#265",
-     "title": "Before Helm can be reached from outside the house",
      "kind": "feature"
     },
     {
@@ -296,64 +332,20 @@ const ROADMAP = {
      "id": "relay#249",
      "title": "Change a site's operating mode from Conn, through Helm",
      "kind": "feature"
+    },
+    {
+     "id": "relay#102",
+     "title": "Helm at a work site: an industrial adapter, live permissives, grouped commands",
+     "kind": "gap"
     }
    ],
    "url": "https://github.com/areed145/relay/milestone/5"
   },
   {
-   "name": "Dispatch",
-   "done_when": "A Sigint alert opens a triage case at home, and the case closes when the alert clears.",
-   "closed": 13,
-   "total": 27,
-   "open": [
-    {
-     "id": "relay#53",
-     "title": "Playbooks: decisions made ahead of time",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#85",
-     "title": "Case lifecycle: statuses, timestamps and the post-incident flow",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#577",
-     "title": "Know who is out there, and notice when they go quiet",
-     "kind": "gap"
-    },
-    {
-     "id": "relay#578",
-     "title": "A case isn't over until what it took down is back",
-     "kind": "gap"
-    },
-    {
-     "id": "relay#16",
-     "title": "BPMN process type",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#55",
-     "title": "Incident roles and severity",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#73",
-     "title": "Decision tables (DMN) for playbooks",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#86",
-     "title": "Status updates to the people affected",
-     "kind": "feature"
-    }
-   ],
-   "url": "https://github.com/areed145/relay/milestone/3"
-  },
-  {
    "name": "Shared foundations",
    "done_when": "Sign-in, paging, watching Ops OS, the home historian, systems of record, a simulation site and an alarm philosophy.",
-   "closed": 19,
-   "total": 45,
+   "closed": 22,
+   "total": 47,
    "open": [
     {
      "id": "relay#35",
@@ -399,10 +391,18 @@ const ROADMAP = {
    "url": "https://github.com/areed145/relay/milestone/8"
   },
   {
+   "name": "Home on Ops OS",
+   "done_when": "A simulated day on a copy of the home's setup, then three real days in a row at home, with every alarm reaching a page and a closed case.",
+   "closed": 11,
+   "total": 27,
+   "open": [],
+   "url": null
+  },
+  {
    "name": "Relay core",
    "done_when": "Home Assistant events from both houses reach the hub and survive a link drop.",
-   "closed": 5,
-   "total": 15,
+   "closed": 6,
+   "total": 18,
    "open": [
     {
      "id": "relay#8",
@@ -425,6 +425,11 @@ const ROADMAP = {
      "kind": "bug"
     },
     {
+     "id": "relay#689",
+     "title": "After an outage, send what is new ahead of the backlog",
+     "kind": "feature"
+    },
+    {
      "id": "relay#180",
      "title": "Removing every route and adding some back can page what an older Relay left behind",
      "kind": "bug"
@@ -438,88 +443,24 @@ const ROADMAP = {
      "id": "relay#377",
      "title": "Read a field that publishes Sparkplug B",
      "kind": "gap"
-    },
-    {
-     "id": "relay#397",
-     "title": "deploy/nats/leaf.conf doesn't start on NATS 2.10.0",
-     "kind": "bug"
     }
    ],
    "url": "https://github.com/areed145/relay/milestone/1"
   },
   {
-   "name": "Seer",
-   "done_when": "Seer works a diagnose step on a real alert case at home, citing lessons.",
-   "closed": 3,
-   "total": 16,
-   "open": [
-    {
-     "id": "relay#82",
-     "title": "Documents linked to entities",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#31",
-     "title": "Run Seer at home",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#26",
-     "title": "Lattice MCP server",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#27",
-     "title": "Run Seer's tool loop against the real pieces",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#28",
-     "title": "Propose lessons from closed cases",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#29",
-     "title": "Embeddings retrieval and document readers",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#30",
-     "title": "Seer evals",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#58",
-     "title": "Answers that show evidence, confidence and the rule used",
-     "kind": "feature"
-    }
-   ],
-   "url": "https://github.com/areed145/relay/milestone/6"
-  },
-  {
    "name": "Ops OS replaces Fuzer",
    "done_when": "Every kind of work Fuzer closes on its three made-up facilities closes on Ops OS, every row of the Replacing Fuzer page is done or dropped by a decision, and Fuzer's repository is archived.",
-   "closed": 0,
-   "total": 39,
+   "closed": 10,
+   "total": 53,
    "open": [
     {
-     "id": "relay#596",
-     "title": "Copy the key facts that documents say about a thing into Lattice",
+     "id": "relay#514",
+     "title": "A register of calculations, each with its standard and its limits",
      "kind": "feature"
     },
     {
      "id": "relay#508",
      "title": "Load records from other systems on a schedule, and hold a bad load",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#586",
-     "title": "Load GeoJSON and shapefiles through Dossier",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#587",
-     "title": "Read drawings, procedures and other systems' tables into facts: Dossier's first version",
      "kind": "feature"
     },
     {
@@ -541,9 +482,68 @@ const ROADMAP = {
      "id": "relay#523",
      "title": "Do a field job on a phone with no signal",
      "kind": "feature"
+    },
+    {
+     "id": "relay#512",
+     "title": "An oil and gas pack, outside the pieces",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#513",
+     "title": "Give the synthetic oilfield the records Fuzer's made-up facilities have",
+     "kind": "feature"
     }
    ],
    "url": "https://github.com/areed145/relay/milestone/4"
+  },
+  {
+   "name": "Seer",
+   "done_when": "Seer works a diagnose step on a real alert case at home, citing lessons.",
+   "closed": 4,
+   "total": 22,
+   "open": [
+    {
+     "id": "relay#28",
+     "title": "Propose lessons from closed cases",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#599",
+     "title": "Keep what is known about a thing, drafted by Seer and approved by a person",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#637",
+     "title": "Methods for a home: freezing pipes, heating against the weather, watering",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#82",
+     "title": "Documents linked to entities",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#600",
+     "title": "Raise an alarm on what a method works out",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#601",
+     "title": "Let a method find its curve, limits and failures by itself",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#639",
+     "title": "More methods for homes and airports",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#31",
+     "title": "Run Seer at home",
+     "kind": "feature"
+    }
+   ],
+   "url": "https://github.com/areed145/relay/milestone/6"
   }
  ]
 };
