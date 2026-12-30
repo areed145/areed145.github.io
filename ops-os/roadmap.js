@@ -1,7 +1,22 @@
 // Written each day from the GitHub issues by scripts/roadmap.py. To change it, change an issue.
 const ROADMAP = {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "shipped": [
+  {
+   "id": "conn#292",
+   "title": "Give the header the same height on every page",
+   "kind": "feature"
+  },
+  {
+   "id": "conn#290",
+   "title": "Show a deployment's own menu of sites in the header",
+   "kind": "feature"
+  },
+  {
+   "id": "relay#689",
+   "title": "After an outage, send what is new ahead of the backlog",
+   "kind": "feature"
+  },
   {
    "id": "relay#265",
    "title": "Before Helm can be reached from outside the house",
@@ -21,24 +36,9 @@ const ROADMAP = {
    "id": "relay#671",
    "title": "An option that goes against a safety rule never looks best",
    "kind": "feature"
-  },
-  {
-   "id": "relay#680",
-   "title": "The offshore field's world, register and map",
-   "kind": "feature"
-  },
-  {
-   "id": "relay#638",
-   "title": "Methods for an airport: when flights recover, and whether the deicing fluid lasts",
-   "kind": "feature"
-  },
-  {
-   "id": "dispatch#173",
-   "title": "A caller that reads one project's cases and nothing else",
-   "kind": "feature"
   }
  ],
- "shipped_count": 159,
+ "shipped_count": 162,
  "now": [
   {
    "id": "relay#514",
@@ -114,7 +114,7 @@ const ROADMAP = {
   }
  ],
  "next_count": 52,
- "later_count": 120,
+ "later_count": 122,
  "bugs": 77,
  "phases": [
   {
@@ -169,7 +169,7 @@ const ROADMAP = {
    "name": "Conn",
    "done_when": "The person on shift handles an alert, its case and a command from Conn at home.",
    "closed": 10,
-   "total": 14,
+   "total": 15,
    "open": [
     {
      "id": "relay#32",
@@ -179,6 +179,11 @@ const ROADMAP = {
     {
      "id": "relay#60",
      "title": "Screens for the abnormal (ISA-101)",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#720",
+     "title": "Grafana as an optional way for Conn to show analytic views",
      "kind": "feature"
     },
     {
@@ -197,14 +202,9 @@ const ROADMAP = {
   {
    "name": "Three projects, one Ops OS",
    "done_when": "A house, an oilfield and an airport run on one set of components for four weeks, a synthetic upset at each work site every week, with none of it reaching a house, its phones or its measures, and each upset's findings filed.",
-   "closed": 39,
-   "total": 59,
+   "closed": 40,
+   "total": 61,
    "open": [
-    {
-     "id": "relay#699",
-     "title": "Beginning a site anew needs more memory than the simulators' machine has",
-     "kind": "bug"
-    },
     {
      "id": "relay#463",
      "title": "Each week's upset ends in an improvement that isn't about its domain",
@@ -238,6 +238,11 @@ const ROADMAP = {
     {
      "id": "relay#695",
      "title": "Run the offshore field beside the homes",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#696",
+     "title": "The offshore field's drawing, procedures and lists for Dossier",
      "kind": "feature"
     }
    ],
@@ -344,8 +349,8 @@ const ROADMAP = {
   {
    "name": "Shared foundations",
    "done_when": "Sign-in, paging, watching Ops OS, the home historian, systems of record, a simulation site and an alarm philosophy.",
-   "closed": 22,
-   "total": 47,
+   "closed": 23,
+   "total": 55,
    "open": [
     {
      "id": "relay#35",
@@ -383,26 +388,18 @@ const ROADMAP = {
      "kind": "bug"
     },
     {
-     "id": "relay#39",
-     "title": "Connectors to systems of record",
-     "kind": "feature"
+     "id": "relay#710",
+     "title": "test_a_key_is_made_kept_and_never_shown fails about one run in ten",
+     "kind": "bug"
     }
    ],
    "url": "https://github.com/areed145/relay/milestone/8"
   },
   {
-   "name": "Home on Ops OS",
-   "done_when": "A simulated day on a copy of the home's setup, then three real days in a row at home, with every alarm reaching a page and a closed case.",
-   "closed": 11,
-   "total": 27,
-   "open": [],
-   "url": null
-  },
-  {
    "name": "Relay core",
    "done_when": "Home Assistant events from both houses reach the hub and survive a link drop.",
-   "closed": 6,
-   "total": 18,
+   "closed": 8,
+   "total": 21,
    "open": [
     {
      "id": "relay#8",
@@ -425,11 +422,6 @@ const ROADMAP = {
      "kind": "bug"
     },
     {
-     "id": "relay#689",
-     "title": "After an outage, send what is new ahead of the backlog",
-     "kind": "feature"
-    },
-    {
      "id": "relay#180",
      "title": "Removing every route and adding some back can page what an older Relay left behind",
      "kind": "bug"
@@ -443,15 +435,28 @@ const ROADMAP = {
      "id": "relay#377",
      "title": "Read a field that publishes Sparkplug B",
      "kind": "gap"
+    },
+    {
+     "id": "relay#397",
+     "title": "deploy/nats/leaf.conf doesn't start on NATS 2.10.0",
+     "kind": "bug"
     }
    ],
    "url": "https://github.com/areed145/relay/milestone/1"
   },
   {
+   "name": "Home on Ops OS",
+   "done_when": "A simulated day on a copy of the home's setup, then three real days in a row at home, with every alarm reaching a page and a closed case.",
+   "closed": 11,
+   "total": 30,
+   "open": [],
+   "url": null
+  },
+  {
    "name": "Ops OS replaces Fuzer",
    "done_when": "Every kind of work Fuzer closes on its three made-up facilities closes on Ops OS, every row of the Replacing Fuzer page is done or dropped by a decision, and Fuzer's repository is archived.",
    "closed": 10,
-   "total": 53,
+   "total": 54,
    "open": [
     {
      "id": "relay#514",
@@ -500,7 +505,7 @@ const ROADMAP = {
    "name": "Seer",
    "done_when": "Seer works a diagnose step on a real alert case at home, citing lessons.",
    "closed": 4,
-   "total": 22,
+   "total": 23,
    "open": [
     {
      "id": "relay#28",
