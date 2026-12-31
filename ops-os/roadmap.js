@@ -1,7 +1,12 @@
 // Written each day from the GitHub issues by scripts/roadmap.py. To change it, change an issue.
 const ROADMAP = {
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "shipped": [
+  {
+   "id": "conn#294",
+   "title": "One menu at the right of the header",
+   "kind": "feature"
+  },
   {
    "id": "conn#292",
    "title": "Give the header the same height on every page",
@@ -31,14 +36,9 @@ const ROADMAP = {
    "id": "seer#88",
    "title": "Leave people's names and home addresses out of what goes to a model",
    "kind": "feature"
-  },
-  {
-   "id": "relay#671",
-   "title": "An option that goes against a safety rule never looks best",
-   "kind": "feature"
   }
  ],
- "shipped_count": 162,
+ "shipped_count": 163,
  "now": [
   {
    "id": "relay#514",
@@ -114,7 +114,7 @@ const ROADMAP = {
   }
  ],
  "next_count": 52,
- "later_count": 122,
+ "later_count": 124,
  "bugs": 77,
  "phases": [
   {
@@ -203,7 +203,7 @@ const ROADMAP = {
    "name": "Three projects, one Ops OS",
    "done_when": "A house, an oilfield and an airport run on one set of components for four weeks, a synthetic upset at each work site every week, with none of it reaching a house, its phones or its measures, and each upset's findings filed.",
    "closed": 40,
-   "total": 61,
+   "total": 63,
    "open": [
     {
      "id": "relay#463",
@@ -448,7 +448,7 @@ const ROADMAP = {
    "name": "Home on Ops OS",
    "done_when": "A simulated day on a copy of the home's setup, then three real days in a row at home, with every alarm reaching a page and a closed case.",
    "closed": 11,
-   "total": 30,
+   "total": 31,
    "open": [],
    "url": null
   },
