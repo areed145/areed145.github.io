@@ -1,6 +1,6 @@
 // Written each day from the GitHub issues by scripts/roadmap.py. To change it, change an issue.
 const ROADMAP = {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "shipped": [
   {
    "id": "conn#294",
