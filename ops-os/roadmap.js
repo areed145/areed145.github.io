@@ -1,44 +1,44 @@
 // Written each day from the GitHub issues by scripts/roadmap.py. To change it, change an issue.
 const ROADMAP = {
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "shipped": [
   {
-   "id": "conn#294",
-   "title": "One menu at the right of the header",
+   "id": "conn#365",
+   "title": "Long lists of records push a thing's readings far down on a phone",
    "kind": "feature"
   },
   {
-   "id": "conn#292",
-   "title": "Give the header the same height on every page",
+   "id": "relay#860",
+   "title": "Ocant's scanned drawings come with their text, so that the home can read them",
    "kind": "feature"
   },
   {
-   "id": "conn#290",
-   "title": "Show a deployment's own menu of sites in the header",
+   "id": "conn#347",
+   "title": "Show where a thing is on its page",
    "kind": "feature"
   },
   {
-   "id": "relay#689",
-   "title": "After an outage, send what is new ahead of the backlog",
+   "id": "relay#845",
+   "title": "The synthetic sites don't say what their records are to a person",
    "kind": "feature"
   },
   {
-   "id": "relay#265",
-   "title": "Before Helm can be reached from outside the house",
+   "id": "conn#351",
+   "title": "A thing's page has Conn's own copies beside the cards",
    "kind": "feature"
   },
   {
-   "id": "relay#681",
-   "title": "The offshore field's alarms, processes, crew and weekly upsets",
+   "id": "relay#88",
+   "title": "Relay as a mesh: no single hub",
    "kind": "feature"
   },
   {
-   "id": "seer#88",
-   "title": "Leave people's names and home addresses out of what goes to a model",
+   "id": "sigint#225",
+   "title": "Offer a thing's readings and alarms as cards",
    "kind": "feature"
   }
  ],
- "shipped_count": 163,
+ "shipped_count": 207,
  "now": [
   {
    "id": "relay#514",
@@ -113,9 +113,9 @@ const ROADMAP = {
    "kind": "feature"
   }
  ],
- "next_count": 52,
- "later_count": 124,
- "bugs": 77,
+ "next_count": 64,
+ "later_count": 139,
+ "bugs": 83,
  "phases": [
   {
    "name": "Lattice and Sigint on Relay",
@@ -166,44 +166,10 @@ const ROADMAP = {
    "url": "https://github.com/areed145/relay/milestone/10"
   },
   {
-   "name": "Conn",
-   "done_when": "The person on shift handles an alert, its case and a command from Conn at home.",
-   "closed": 10,
-   "total": 15,
-   "open": [
-    {
-     "id": "relay#32",
-     "title": "Entities in Conn",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#60",
-     "title": "Screens for the abnormal (ISA-101)",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#720",
-     "title": "Grafana as an optional way for Conn to show analytic views",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#360",
-     "title": "Say when a list of cases is cut short",
-     "kind": "gap"
-    },
-    {
-     "id": "relay#705",
-     "title": "What Sigint expects belongs in the next 12 hours too",
-     "kind": "gap"
-    }
-   ],
-   "url": "https://github.com/areed145/relay/milestone/7"
-  },
-  {
    "name": "Three projects, one Ops OS",
    "done_when": "A house, an oilfield and an airport run on one set of components for four weeks, a synthetic upset at each work site every week, with none of it reaching a house, its phones or its measures, and each upset's findings filed.",
-   "closed": 40,
-   "total": 63,
+   "closed": 43,
+   "total": 66,
    "open": [
     {
      "id": "relay#463",
@@ -232,7 +198,7 @@ const ROADMAP = {
     },
     {
      "id": "relay#632",
-     "title": "A synthetic offshore field in Matagorda Bay",
+     "title": "A synthetic offshore field: Ocant",
      "kind": "feature"
     },
     {
@@ -249,10 +215,59 @@ const ROADMAP = {
    "url": "https://github.com/areed145/relay/milestone/11"
   },
   {
+   "name": "Conn",
+   "done_when": "The person on shift handles an alert, its case and a command from Conn at home.",
+   "closed": 14,
+   "total": 23,
+   "open": [
+    {
+     "id": "relay#729",
+     "title": "Conn starts a Grafana of its own",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#746",
+     "title": "A still from the nearest camera on a case",
+     "kind": "gap"
+    },
+    {
+     "id": "relay#32",
+     "title": "Entities in Conn",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#60",
+     "title": "Screens for the abnormal (ISA-101)",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#730",
+     "title": "Charts on cases and places, cases on the dashboards, and views for the synthetic sites",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#760",
+     "title": "Move the homes' Trends views to Conn's Grafana",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#360",
+     "title": "Say when a list of cases is cut short",
+     "kind": "gap"
+    },
+    {
+     "id": "relay#705",
+     "title": "What Sigint expects belongs in the next 12 hours too",
+     "kind": "gap"
+    }
+   ],
+   "url": "https://github.com/areed145/relay/milestone/7"
+  },
+  {
    "name": "Dispatch",
    "done_when": "A Sigint alert opens a triage case at home, and the case closes when the alert clears.",
    "closed": 17,
-   "total": 28,
+   "total": 29,
    "open": [
     {
      "id": "relay#53",
@@ -349,8 +364,8 @@ const ROADMAP = {
   {
    "name": "Shared foundations",
    "done_when": "Sign-in, paging, watching Ops OS, the home historian, systems of record, a simulation site and an alarm philosophy.",
-   "closed": 23,
-   "total": 55,
+   "closed": 34,
+   "total": 71,
    "open": [
     {
      "id": "relay#35",
@@ -360,6 +375,16 @@ const ROADMAP = {
     {
      "id": "relay#403",
      "title": "Drop the old names once every site has the new ones",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#723",
+     "title": "Badge: one piece for who is acting, with Pocket ID for passkeys",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#737",
+     "title": "A standard gateway: one Caddy setup that gives each piece a name",
      "kind": "feature"
     },
     {
@@ -381,16 +406,6 @@ const ROADMAP = {
      "id": "relay#448",
      "title": "A plain build of Sigint, Helm, Dispatch or Seer takes whatever Relay client is on main that day",
      "kind": "bug"
-    },
-    {
-     "id": "relay#537",
-     "title": "The automatic review finds nothing, may not say so, and fails",
-     "kind": "bug"
-    },
-    {
-     "id": "relay#710",
-     "title": "test_a_key_is_made_kept_and_never_shown fails about one run in ten",
-     "kind": "bug"
     }
    ],
    "url": "https://github.com/areed145/relay/milestone/8"
@@ -398,17 +413,12 @@ const ROADMAP = {
   {
    "name": "Relay core",
    "done_when": "Home Assistant events from both houses reach the hub and survive a link drop.",
-   "closed": 8,
-   "total": 21,
+   "closed": 9,
+   "total": 22,
    "open": [
     {
      "id": "relay#8",
      "title": "Run Relay at both houses",
-     "kind": "feature"
-    },
-    {
-     "id": "relay#88",
-     "title": "Relay as a mesh: no single hub",
      "kind": "feature"
     },
     {
@@ -419,6 +429,11 @@ const ROADMAP = {
     {
      "id": "relay#322",
      "title": "A house doesn't catch up after a link drop on nats-server 2.15",
+     "kind": "bug"
+    },
+    {
+     "id": "relay#775",
+     "title": "test_a_key_is_made_kept_and_never_shown fails about one run in ten",
      "kind": "bug"
     },
     {
@@ -448,15 +463,15 @@ const ROADMAP = {
    "name": "Home on Ops OS",
    "done_when": "A simulated day on a copy of the home's setup, then three real days in a row at home, with every alarm reaching a page and a closed case.",
    "closed": 11,
-   "total": 31,
+   "total": 32,
    "open": [],
    "url": null
   },
   {
    "name": "Ops OS replaces Fuzer",
-   "done_when": "Every kind of work Fuzer closes on its three made-up facilities closes on Ops OS, every row of the Replacing Fuzer page is done or dropped by a decision, and Fuzer's repository is archived.",
-   "closed": 10,
-   "total": 54,
+   "done_when": "Every kind of work Fuzer closes at Ocant, its made-up offshore field, closes on Ops OS, every row of the Replacing Fuzer page but 3D and contracts is done or dropped by a decision, and Fuzer's repository is archived.",
+   "closed": 22,
+   "total": 70,
    "open": [
     {
      "id": "relay#514",
@@ -472,11 +487,6 @@ const ROADMAP = {
      "id": "relay#589",
      "title": "Show what the documents say about a case's things",
      "kind": "feature"
-    },
-    {
-     "id": "relay#507",
-     "title": "Decide the homes for planning, engineering and skills",
-     "kind": "gap"
     },
     {
      "id": "relay#519",
@@ -496,6 +506,11 @@ const ROADMAP = {
     {
      "id": "relay#513",
      "title": "Give the synthetic oilfield the records Fuzer's made-up facilities have",
+     "kind": "feature"
+    },
+    {
+     "id": "relay#531",
+     "title": "Maps, networks and drawings with live work on them",
      "kind": "feature"
     }
    ],
